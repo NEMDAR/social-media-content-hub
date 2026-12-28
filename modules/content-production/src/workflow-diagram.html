@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>سير العمل</title>
+<style>
+@font-face{font-family:'Cairo';src:local('Cairo');font-weight:200 1000;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1180px;overflow:hidden}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:#F3F1EC;color:#1B1D26}
+.wrap{padding:28px 36px}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+h1{font-size:30px;font-weight:800}
+.sub{font-size:14px;color:#6E7180;margin-top:2px}
+.legend{display:flex;gap:14px;font-size:12.5px;font-weight:700;color:#3C3F4C}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.stage{background:#fff;border:1px solid #E6E2DA;border-radius:18px;padding:14px 18px 16px;margin-bottom:10px;position:relative}
+.stage .sh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.stage .sh b{font-size:16px;font-weight:800}
+.stage .sh .scr{font-size:12px;font-weight:800;background:#171A24;color:#F2B33D;border-radius:7px;padding:2px 9px}
+.row{display:flex;align-items:stretch;gap:10px}
+.box{flex:1;border-radius:12px;padding:10px 12px;border:1.5px solid #E6E2DA;background:#FBFAF7;min-height:86px}
+.box b{display:block;font-size:14.5px;font-weight:800;margin-bottom:3px}
+.box span{display:block;font-size:12px;color:#555866;line-height:1.55;font-weight:600}
+.box.in{background:#E8EEF9;border-color:#C9D6EF}
+.box.gate{background:#FFF4DC;border-color:#E8C46A;border-width:2px}
+.box.out{background:#E8F4EC;border-color:#BFE0CB}
+.box.edit{background:#FFF9F6;border-color:#E0633A;border-style:dashed}
+.arr{display:flex;align-items:center;justify-content:center;color:#8A8D9A;font-size:24px;font-weight:800;flex:none;width:22px}
+.down{display:flex;justify-content:center;align-items:center;gap:10px;height:34px;color:#555866;font-size:12.5px;font-weight:800}
+.down .a{font-size:22px;color:#1F7A45}
+.ret{font-size:12px;font-weight:800;color:#B4532A;background:#FFF1EA;border:1px dashed #E0633A;border-radius:8px;padding:2px 10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;flex:2.2}
+.note{margin-top:6px;font-size:12.5px;color:#555866;font-weight:600;text-align:center}
+</style></head>
+<body><div class="wrap">
+<header>
+  <div><h1>مصنع البروبجاندا — سير العمل</h1><div class="sub">من طلب أحمد إلى التسليم النهائي · مثال: الأبطال الخارقين وملابس الأطفال · محل «نجوم الصغار»</div></div>
+  <div class="legend">
+    <span><i style="background:#E8EEF9;border:1px solid #C9D6EF"></i>مدخل</span>
+    <span><i style="background:#FBFAF7;border:1px solid #E6E2DA"></i>خطوة إنتاج</span>
+    <span><i style="background:#FFF4DC;border:2px solid #E8C46A"></i>بوابة اعتماد أحمد</span>
+    <span><i style="background:#FFF9F6;border:1px dashed #E0633A"></i>تعديل</span>
+    <span><i style="background:#E8F4EC;border:1px solid #BFE0CB"></i>تسليم</span>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="sh"><span class="scr">الشاشة ١</span><b>إنشاء الطلب</b></div>
+  <div class="row">
+    <div class="box in"><b>١ · طلب أحمد</b><span>نص أو تسجيل صوتي بلغة عادية، مع صور مرجعية اختيارية</span></div>
+    <div class="arr">←</div>
+    <div class="box"><b>٢ · ملخص الطلب</b><span>الهدف، الشخصيات، الأماكن، دمج المنتج، المخرجات، عدد المشاهد</span></div>
+    <div class="arr">←</div>
+    <div class="box gate"><b>البوابة ١ · اعتماد الطلب</b><span>أحمد يعتمد الملخص أو يعدّله أو يحفظه كمسودة</span></div>
+  </div>
+</div>
+<div class="down"><span class="a">↓</span> بعد الاعتماد <span class="ret">طلب تعديل ↩ يرجع لملخص الطلب</span></div>
+
+<div class="stage">
+  <div class="sh"><span class="scr">الشاشة ٢</span><b>الشخصيات والأماكن المرجعية</b></div>
+  <div class="row">
+    <div class="three">
+      <div class="box"><b>٣ · شيتات الشخصيات</b><span>الأب الخارق، الأم الخارقة، الولد والبنت · أمامي وجانبي وخلفي</span></div>
+      <div class="box"><b>٤ · صور الأماكن المرجعية</b><span>رفع صور أو تصميم مكان · شارع المدينة، الحديقة، واجهة المحل، داخل المحل</span></div>
+      <div class="box"><b>٥ · دمج المنتج والموكاب</b><span>ملابس الأطفال: موكاب + المنتج على الأولاد + فحص المطابقة</span></div>
+    </div>
+    <div class="arr">←</div>
+    <div class="box gate" style="flex:.9"><b>البوابة ٢ · اعتماد الشخصيات والأماكن</b><span>المعتمد يتقفل ويُستخدم كمرجع في كل المشاهد</span></div>
+  </div>
+</div>
+<div class="down"><span class="a">↓</span> بعد الاعتماد <span class="ret">طلب تعديل ↩ يرجع للشيت أو المرجع المطلوب فقط</span></div>
+
+<div class="stage">
+  <div class="sh"><span class="scr">الشاشة ٣</span><b>السيناريو والستوري بورد</b></div>
+  <div class="row">
+    <div class="box"><b>٦ · كتابة السيناريو</b><span>٦ مشاهد، لكل مشهد مدة ومكان وحركة كاميرا وسطر صوتي</span></div>
+    <div class="arr">←</div>
+    <div class="box edit"><b>٧ · تعديل السيناريو</b><span>أحمد يعدّل مشهدًا مباشرة أو يطلب إعادة كتابته · إصدار جديد</span></div>
+    <div class="arr">←</div>
+    <div class="box"><b>٨ · الستوري بورد</b><span>إطار لكل مشهد بالشيتات والمراجع · إضافة مراجع أماكن تعيد الإطارات المتأثرة فقط</span></div>
+    <div class="arr">←</div>
+    <div class="box gate"><b>البوابة ٣ · اعتماد السيناريو والستوري بورد</b><span>الفيديو لا يبدأ قبل هذا الاعتماد</span></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <div class="box out" style="min-height:0"><b>تصدير الستوري بورد</b><span>ستوري بورد PDF · صور متتابعة · معاينة حركة</span></div>
+  </div>
+</div>
+<div class="down"><span class="a">↓</span> بعد الاعتماد <span class="ret">طلب تعديل ↩ يرجع للسيناريو أو إطار محدد</span></div>
+
+<div class="stage">
+  <div class="sh"><span class="scr">الشاشة ٤</span><b>الإنتاج النهائي بالفيديو والصوت</b></div>
+  <div class="row">
+    <div class="box"><b>٩ · إنتاج الفيديو</b><span>بشخصيات ثابتة، أو احترافي، أو عادي · لقطات قصيرة لكل مشهد</span></div>
+    <div class="box"><b>١٠ · إنتاج الصوت</b><span>حوار وتعليق باللهجة المختارة، موسيقى، مؤثرات · مسارات منفصلة</span></div>
+    <div class="arr">←</div>
+    <div class="box"><b>١١ · المونتاج وفحص الجودة</b><span>مزامنة الصوت، ثبات الشخصيات، وضوح المحل، مطابقة المنتج، النص العربي</span></div>
+    <div class="arr">←</div>
+    <div class="box gate"><b>البوابة ٤ · الاعتماد النهائي</b><span>أحمد يعتمد النسخة النهائية</span></div>
+    <div class="arr">←</div>
+    <div class="box out"><b>١٢ · التسليم</b><span>مقاسات المنصات، ملفات التسليم، حفظ الأصول المعتمدة في المكتبة</span></div>
+  </div>
+</div>
+<div class="down"><span class="ret">طلب تعديل مشهد واحد أو مسار صوت ↩ يرجع للخطوة ٩ أو ١٠ لهذا الجزء فقط · النسخ السابقة محفوظة</span></div>
+<div class="note">كل خطوة تعديل تحفظ إصدارًا جديدًا، ولا تُحذف أي نسخة سابقة.</div>
+</div></body></html>

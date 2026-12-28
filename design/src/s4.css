@@ -1,0 +1,37 @@
+.req{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:6px solid #E0567A;padding:14px 20px}
+.req h2{font-size:21px;margin:6px 0 2px}
+.flow{display:flex;gap:6px}
+.fs{padding:6px 13px;border-radius:999px;background:#F2F4F7;color:#5B6272;font-weight:700;font-size:15px}
+.fs.done{background:var(--ok-soft);color:var(--ok)}
+.fs.on{background:var(--side);color:#fff}
+.prod-grid{display:grid;grid-template-columns:380px 1fr 400px;gap:18px;flex:1;min-height:0}
+.prod-grid .card{display:flex;flex-direction:column;gap:12px}
+.hook{border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.hook b{font-size:15px;color:var(--muted)}
+.hook span:not(.pill){grid-column:1 / -1;font-size:16px;font-weight:700;line-height:1.5}
+.hook .pill{justify-self:start}
+.hook.sel{border:2px solid #E0567A;background:#FFF7F9}
+.covers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.cov{aspect-ratio:4/5;border-radius:12px;color:#fff;display:flex;align-items:flex-end;padding:10px;font-size:15px;line-height:1.4}
+.cov:first-child{outline:3px solid #E0567A;outline-offset:2px}
+.c1{background:linear-gradient(160deg,#F29AB1,#C23E63)}.c2{background:linear-gradient(160deg,#F6C6A8,#D98A62)}.c3{background:linear-gradient(160deg,#9CC7E8,#4E7FB0)}.c4{background:linear-gradient(160deg,#B9A7EE,#7A63C9)}.c5{background:linear-gradient(160deg,#8FD3C7,#3E9C8E)}
+.sl-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sl{aspect-ratio:4/5;border-radius:12px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:10px;font-size:15.5px;line-height:1.4}
+.sl i{font-style:normal;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center;font-weight:800;font-size:14px}
+.catalog{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.catalog h3{font-size:17px}
+.catalog .row{justify-content:space-between}
+.constitution{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.constitution h3{grid-column:1/-1;font-size:17px}
+.cr{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:600}
+.c-ok{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--ok-soft);color:var(--ok)}
+.plat{border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.plat.on{border-color:#F6C3D1;background:#FFF9FB}
+.p-top{display:flex;justify-content:space-between;align-items:center}
+.p-top b{font-size:17px}
+.plat>span{font-size:15px;color:#3A4150}
+.capbox{background:#F7F8FA;border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.65}
+.capbox p{margin-top:4px}
+.prod-actions{display:flex;gap:10px;margin-top:auto}
+.prod-actions .btn.primary{flex:1}
+.hash{unicode-bidi:isolate;direction:rtl;display:inline-block}

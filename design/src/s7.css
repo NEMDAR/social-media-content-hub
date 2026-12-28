@@ -1,0 +1,33 @@
+.an-top{display:flex;justify-content:space-between;align-items:center}
+.an-top .pill{background:#fff;padding:5px 14px}
+.an-top .pill.dark{background:var(--side)}
+.an-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ac{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:6px solid #ccc}
+.ac.nem{border-top-color:#2F5BEA}.ac.tot{border-top-color:#E0567A}.ac.wah{border-top-color:#0E9488}
+.ac-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mets b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.mets span{display:block;font-size:14.5px;color:var(--muted);font-weight:600}
+.mets i{font-style:normal;font-size:14px;font-weight:800}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.an-grid{display:grid;grid-template-columns:1.15fr 1fr 0.9fr;gap:18px;flex:1;min-height:0}
+.chart{display:flex;flex-direction:column}
+.bars{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;padding-top:16px;min-height:0}
+.bg{display:flex;flex-direction:column;height:100%;gap:8px}
+.bset{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:5px;border-bottom:2px solid var(--line);min-height:0}
+.bset i{width:18px;border-radius:6px 6px 0 0;display:block}
+.bset i.nem{background:#2F5BEA}.bset i.tot{background:#E0567A}.bset i.wah{background:#0E9488}
+.bg>span{text-align:center;font-size:14.5px;color:var(--muted);font-weight:700}
+.posts{display:flex;flex-direction:column;gap:10px}
+.pr{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15.5px}
+.pr b{font-size:15.5px}
+.link{margin-top:auto;background:#F7F8FA;border-radius:12px;padding:12px 14px;font-size:15.5px}
+.link b{display:block}
+.link span{color:var(--muted)}
+.report{display:flex;flex-direction:column;gap:10px;border-top:6px solid #E0567A}
+.report ul{padding-right:20px;font-size:15.5px;line-height:1.7}
+.reco{background:#FDEDF2;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.6}
+.report .btn{margin-top:auto}
+.pr{grid-template-columns:auto auto 1fr;row-gap:4px}
+.pr b{grid-column:1/-1;font-size:16px}
+.pr .muted{grid-column:1/-1;font-weight:700}

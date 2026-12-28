@@ -1,0 +1,197 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>البراندات والحسابات</title>
+<style>@font-face{font-family:'Cairo';src:local('Cairo');font-weight:200 1000;}
+:root{
+ --bg:#F2F4F7; --card:#fff; --line:#E1E5EC; --ink:#151A24; --muted:#5B6272; --soft:#6E7585;
+ --side:#111827; --side2:#1B2433; --accent:#5B4BE0; --accent-soft:#EEECFC;
+ --nem:#2F5BEA; --nem-soft:#EAF0FE; --tot:#E0567A; --tot-soft:#FDEDF2; --wah:#0E9488; --wah-soft:#E4F6F4;
+ --ok:#17824B; --ok-soft:#E6F5EC; --warn:#A8650A; --warn-soft:#FFF3DC; --bad:#C4342B; --bad-soft:#FDECEA;
+ --draft:#6B4FD8; --draft-soft:#F0EDFC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1680px;height:1050px;overflow:hidden}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.app{display:grid;grid-template-columns:272px 1fr;width:1680px;height:1050px}
+/* sidebar */
+.side{background:var(--side);color:#E6E8EE;padding:24px 18px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:12px;padding:0 6px 20px;border-bottom:1px solid #26303F;margin-bottom:18px}
+.logo .mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#7C6CF5,#4B3FD1);display:grid;place-items:center}
+.logo b{font-size:21px;font-weight:800;display:block;line-height:1.25;color:#fff}
+.logo span{font-size:14px;color:#9AA3B5}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:#C3C9D6;font-weight:600;font-size:16.5px;margin-bottom:3px}
+.nav.on{background:#26324A;color:#fff;font-weight:800}
+.nav svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .cnt{margin-inline-start:auto;font-size:13.5px;font-weight:800;background:#3A4560;color:#fff;border-radius:999px;padding:0 9px;line-height:24px}
+.nav .cnt.hot{background:#E0567A}
+.side .lbl{font-size:14px;color:#8C95A8;padding:20px 14px 8px;font-weight:700}
+.bitem{display:flex;align-items:center;gap:11px;padding:9px 14px;border-radius:12px;color:#D3D8E2;font-size:16px;font-weight:600}
+.bitem.on{background:var(--side2);color:#fff}
+.bdot{width:14px;height:14px;border-radius:5px;flex:none}
+.bitem small{margin-inline-start:auto;font-size:13.5px;color:#8C95A8}
+.user{margin-top:auto;display:flex;align-items:center;gap:12px;padding:16px 8px 0;border-top:1px solid #26303F}
+.avatar{width:42px;height:42px;border-radius:50%;background:#7C6CF5;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.user b{font-size:16px;display:block;color:#fff}.user span{font-size:14px;color:#9AA3B5}
+/* main */
+.main{display:flex;flex-direction:column;min-width:0}
+.top{height:84px;display:flex;align-items:center;gap:18px;padding:0 28px;background:#fff;border-bottom:1px solid var(--line)}
+.top h1{font-size:26px;font-weight:800;line-height:1.25}
+.top .sub{font-size:15px;color:var(--muted);margin-top:1px}
+.top .spacer{flex:1}
+.scope{display:flex;align-items:center;gap:6px;background:#F2F4F7;border:1px solid var(--line);border-radius:14px;padding:5px}
+.scope .s{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:10px;font-size:15.5px;font-weight:700;color:#3A4150}
+.scope .s.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,26,40,.12)}
+.scope .s.on.all{background:var(--side);color:#fff}
+.lang{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:800;font-size:15px;color:#3A4150;background:#fff}
+.brandbar{height:6px}
+.content{padding:22px 28px 24px;flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px;line-height:1.4}
+.card h2 .hint{margin-inline-start:auto;font-size:14.5px;color:var(--muted);font-weight:600}
+h3{font-size:17px;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:9px 18px;font-weight:800;font-size:15.5px;border:1px solid transparent;font-family:inherit;white-space:nowrap}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.dark{background:var(--side);color:#fff}
+.btn.ghost{background:#fff;border-color:#CFD5DF;color:var(--ink)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.sm{padding:6px 13px;font-size:14.5px;border-radius:9px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;font-size:14.5px;font-weight:700;background:#F2F4F7;color:#3A4150;border:1px solid var(--line);white-space:nowrap;line-height:1.6}
+.pill.ok{background:var(--ok-soft);color:var(--ok);border-color:#C6E8D3}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:#F1DDB0}
+.pill.bad{background:var(--bad-soft);color:var(--bad);border-color:#F5CFCB}
+.pill.draft{background:var(--draft-soft);color:var(--draft);border-color:#DCD5F7}
+.pill.info{background:#EAF0FE;color:#2F5BEA;border-color:#D3DEFC}
+.pill.dark{background:var(--side);color:#fff;border-color:var(--side)}
+.brand{display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 12px;border-radius:8px;font-size:14.5px;font-weight:800;white-space:nowrap;line-height:1.6}
+.brand::before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor;opacity:.9}
+.brand.nem{background:var(--nem-soft);color:var(--nem)}
+.brand.tot{background:var(--tot-soft);color:#C23E63}
+.brand.wah{background:var(--wah-soft);color:#0B7A70}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+.row{display:flex;align-items:center;gap:10px}
+.grid{display:grid;gap:18px}
+
+.scope .s.on:not(.all){background:var(--side);color:#fff}
+
+.bcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:6px solid #ccc;display:flex;flex-direction:column;gap:10px}
+.bc.nem{border-top-color:#2F5BEA}.bc.tot{border-top-color:#E0567A}.bc.wah{border-top-color:#0E9488}
+.bc.on{box-shadow:0 0 0 3px #F6C3D1;border-color:#E0567A}
+.bc-top{display:flex;align-items:center;gap:12px}
+.bc-top .sq{width:46px;height:46px;border-radius:13px;color:#fff;display:grid;place-items:center;font-weight:800;font-size:21px}
+.bc-top b{font-size:20px;font-weight:800;display:block;line-height:1.3}
+.bc-top span:not(.sq):not(.pill){font-size:14.5px;color:var(--muted)}
+.bc-top .pill{margin-inline-start:auto}
+.bc-promise{font-size:16px;font-weight:700;background:#F7F8FA;border-radius:10px;padding:8px 12px}
+.bc-meta{display:flex;gap:8px;flex-wrap:wrap}
+.bc-meta span{font-size:14.5px;font-weight:700;color:#3A4150;background:#F2F4F7;border-radius:8px;padding:2px 10px}
+.b-grid{display:grid;grid-template-columns:470px 1fr;gap:18px;flex:1;min-height:0}
+.ident{display:flex;flex-direction:column;gap:4px;border-top:6px solid #E0567A}
+.ident h2{margin-bottom:8px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid #EEF0F4;font-size:16px}
+.kv span{color:var(--muted);font-weight:600}
+.kv b{font-weight:700}
+.sw{width:26px;height:26px;border-radius:8px;display:inline-block}
+.wrap{flex-wrap:wrap}
+.rule{margin-top:14px;background:#FDEDF2;border:1px solid #F6C3D1;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.6}
+.accounts{display:flex;flex-direction:column;gap:14px;border-top:6px solid #E0567A}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{background:#F5F6F9;color:#3A4150;font-weight:800;text-align:right;padding:10px 12px;font-size:15px}
+td{padding:11px 12px;border-bottom:1px solid #EEF0F4;vertical-align:middle}
+.health{margin-top:4px;display:flex;flex-direction:column;gap:10px}
+.health h3{display:flex;align-items:center;gap:10px;font-size:18px}
+.h-row{display:grid;grid-template-columns:84px 1fr auto auto;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#FBFCFD}
+.h-row b{display:block;font-size:16.5px}
+.h-row div span{font-size:14.5px;color:var(--muted)}
+.h-row>.pill{justify-self:start}
+td .ltr, td{white-space:nowrap}
+td{padding:9px 12px}
+.bc{padding:14px 18px}
+.h-row{padding:9px 14px}
+.kv{padding:9px 0}
+/* fix clipped left edge */
+.accounts{min-width:0;overflow:hidden}
+td{white-space:normal}
+td .ltr{white-space:nowrap}
+td:last-child{white-space:normal;line-height:1.45}
+.h-row{grid-template-columns:84px minmax(0,1fr) auto auto}
+.h-row .pill{white-space:nowrap}
+</style></head><body><div class="app">
+<aside class="side">
+ <div class="logo"><div class="mark"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M20 12h-2"/></svg></div><div><b>مركز المحتوى</b><span>إدارة السوشيال ميديا</span></div></div>
+ <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4z"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14h3M13 14h3M8 17h3"/></svg>لوحة اليوم</div>
+<div class="nav on"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>البراندات والحسابات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>صحة الحسابات<span class="cnt">٣</span></div>
+<div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg>خطة المحتوى والتقويم</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>إنتاج المحتوى</div>
+<div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>مكتبة الوسائط</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>الكتالوج والعروض</div>
+<div class="lbl">المتابعة والنتائج</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 13l2 2 4-4"/></svg>المراجعة والاعتماد<span class="cnt">٧</span></div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>صندوق الوارد<span class="cnt hot">١٢</span></div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التحليلات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 4V6l-7 4z"/><path d="M18 9a4 4 0 010 6"/></svg>الإعلانات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>سجل النشاط</div>
+ <div class="lbl">البراندات</div>
+ <div class="bitem"><span class="bdot" style="background:#2F5BEA"></span>نمدار</div>
+<div class="bitem on"><span class="bdot" style="background:#E0567A"></span>توتي ستور</div>
+<div class="bitem"><span class="bdot" style="background:#0E9488"></span>واحة العناية</div>
+ <div class="user"><div class="avatar">أ</div><div><b>أحمد محمود</b><span>يعتمد كل نشر ورد</span></div></div>
+</aside>
+<main class="main">
+ <header class="top"><div><h1>البراندات والحسابات</h1><div class="sub">بطاقة كل براند وحساباته وصحة بياناتها · البراند المعروض: توتي ستور</div></div><div class="spacer"></div><div class="scope"><div class="s all">كل البراندات</div><div class="s"><span class="bdot" style="background:#2F5BEA;width:11px;height:11px;border-radius:4px"></span>نمدار</div><div class="s on"><span class="bdot" style="background:#E0567A;width:11px;height:11px;border-radius:4px"></span>توتي ستور</div><div class="s"><span class="bdot" style="background:#0E9488;width:11px;height:11px;border-radius:4px"></span>واحة العناية</div></div><div class="lang">EN</div></header>
+ <div class="brandbar" style="background:#E0567A"></div>
+ <section class="content">
+<div class="bcards">
+ <div class="bc nem"><div class="bc-top"><span class="sq" style="background:#2F5BEA">ن</span><div><b>نمدار</b><span>شركة برمجة · دبي</span></div><span class="pill ok">٣ حسابات سليمة</span></div>
+  <div class="bc-promise">«بنسلّم أنظمة بتشتغل من أول يوم»</div>
+  <div class="bc-meta"><span>فيسبوك</span><span>إنستجرام</span><span>لينكدإن</span></div></div>
+ <div class="bc tot on"><div class="bc-top"><span class="sq" style="background:#E0567A">ت</span><div><b>توتي ستور</b><span>ملابس أطفال · القاهرة</span></div><span class="pill warn">حساب محتاج تجهيز</span></div>
+  <div class="bc-promise">«لبس أطفال مريح وخامات ناعمة بسعر مناسب»</div>
+  <div class="bc-meta"><span>فيسبوك</span><span>إنستجرام</span><span>واتساب بيزنس</span><span>تيك توك</span><span>يوتيوب</span></div></div>
+ <div class="bc wah"><div class="bc-top"><span class="sq" style="background:#0E9488">و</span><div><b>واحة العناية</b><span>مركز عناية · دبي</span></div><span class="pill bad">دعوة إدارية معلّقة</span></div>
+  <div class="bc-promise">«عناية هادية بنتيجة تبان»</div>
+  <div class="bc-meta"><span>فيسبوك</span><span>إنستجرام</span><span>واتساب بيزنس</span></div></div>
+</div>
+<div class="b-grid">
+ <div class="card ident">
+  <h2><span class="brand tot">توتي ستور</span>بطاقة البراند <span class="hint">بتعديل كمسودة</span></h2>
+  <div class="kv"><span>المجال</span><b>ملابس أطفال من سنة لـ٨ سنين</b></div>
+  <div class="kv"><span>الجمهور</span><b>أمهات في مصر، ٢٥–٤٠ سنة</b></div>
+  <div class="kv"><span>الوعد المتكرر</span><b>لبس أطفال مريح وخامات ناعمة بسعر مناسب</b></div>
+  <div class="kv"><span>النبرة واللهجة</span><b>ودودة ومصرية بسيطة، من غير مبالغة</b></div>
+  <div class="kv"><span>المنطقة الزمنية</span><b>القاهرة <span class="ltr">Africa/Cairo</span> · بتتعرض مع توقيت دبي</b></div>
+  <div class="kv"><span>الهوية البصرية</span><b class="row"><i class="sw" style="background:#E0567A"></i><i class="sw" style="background:#F6C6A8"></i><i class="sw" style="background:#4E7FB0"></i><i class="sw" style="background:#FFF4EC;border:1px solid #ddd"></i> خط <span class="ltr">Cairo</span> · اللوجو معتمد</b></div>
+  <div class="kv"><span>كلمات ممنوعة</span><b class="row wrap"><span class="pill bad">الأرخص</span><span class="pill bad">مضمون ١٠٠٪</span><span class="pill bad">آخر فرصة</span></b></div>
+  <div class="rule"><b>قاعدة خاصة بالبراند:</b> أي محتوى فيه منتج لازم يتسحب سعره وعرضه ومخزونه من الكتالوج وقت الإنتاج، ويتراجع تاني قبل النشر.</div>
+ </div>
+ <div class="card accounts">
+  <h2>حسابات توتي ستور <span class="hint">الربط بالمعرّف الرسمي مش بالاسم</span></h2>
+  <table>
+   <thead><tr><th>المنصة</th><th>الحساب</th><th>المعرّف الرسمي</th><th>حالة الاتصال</th><th>طريقة التنفيذ</th></tr></thead>
+   <tbody>
+    <tr><td>فيسبوك · صفحة</td><td><span class="ltr">Toti Store EG</span></td><td><span class="ltr">Page ID 100000000481</span></td><td><span class="pill ok">متصل</span></td><td>واجهة رسمية</td></tr>
+    <tr><td>إنستجرام · أعمال</td><td><span class="ltr">@toti.store.demo</span></td><td><span class="ltr">Business ID 178000000223</span></td><td><span class="pill warn">لينكات البايو ناقصة</span></td><td>النشر بالواجهة · البايو يدوي من الموبايل</td></tr>
+    <tr><td>واتساب بيزنس</td><td><span class="ltr">Toti Store</span></td><td><span class="ltr">WABA ID 109000000077</span></td><td><span class="pill ok">مربوط ببورتفوليو الأعمال</span></td><td>الرسائل كمسودات</td></tr>
+    <tr><td>تيك توك</td><td><span class="ltr">@toti.store.demo</span></td><td><span class="ltr">—</span></td><td><span class="pill">تجهيز وتصدير</span></td><td>النشر يدوي</td></tr>
+    <tr><td>يوتيوب</td><td><span class="ltr">Toti Kids Demo</span></td><td><span class="ltr">—</span></td><td><span class="pill">تجهيز وتصدير</span></td><td>النشر يدوي</td></tr>
+   </tbody>
+  </table>
+  <div class="health">
+   <h3>صحة الحسابات وتجهيزها <span class="pill warn">٣ نواقص</span></h3>
+   <div class="h-row"><span class="pill bad">ناقص</span><div><b>لينكات البايو في إنستجرام</b><span>مفيش لينك للمتجر في البايو</span></div><span class="pill draft">مسودة تعديل</span><span class="pill warn">خطوة يدوية من الموبايل</span></div>
+   <div class="h-row"><span class="pill bad">اختلاف</span><div><b>رقم التواصل مختلف بين الموقع وفيسبوك</b><span>الموقع وواتساب متطابقين، والصفحة عليها رقم قديم</span></div><span class="pill draft">مسودة تعديل</span><span class="pill info">واجهة رسمية بعد الاعتماد</span></div>
+   <div class="h-row"><span class="pill warn">مراجعة</span><div><b>صورة الغلاف قديمة</b><span>لسه فيها عرض الصيف اللي خلص</span></div><span class="pill draft">مسودة تعديل</span><span class="pill info">واجهة رسمية بعد الاعتماد</span></div>
+  </div>
+ </div>
+</div>
+ </section>
+</main></div><style>
+/* keep the lower cards and the sidebar user block inside the 1050px frame */
+.accounts{gap:10px}
+.accounts td{padding:7px 12px}
+.health{gap:8px}
+.health .h-row{padding:7px 14px}
+</style>
+</body></html>

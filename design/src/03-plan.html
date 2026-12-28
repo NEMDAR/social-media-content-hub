@@ -1,0 +1,189 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>خطة المحتوى والتقويم</title>
+<style>@font-face{font-family:'Cairo';src:local('Cairo');font-weight:200 1000;}
+:root{
+ --bg:#F2F4F7; --card:#fff; --line:#E1E5EC; --ink:#151A24; --muted:#5B6272; --soft:#6E7585;
+ --side:#111827; --side2:#1B2433; --accent:#5B4BE0; --accent-soft:#EEECFC;
+ --nem:#2F5BEA; --nem-soft:#EAF0FE; --tot:#E0567A; --tot-soft:#FDEDF2; --wah:#0E9488; --wah-soft:#E4F6F4;
+ --ok:#17824B; --ok-soft:#E6F5EC; --warn:#A8650A; --warn-soft:#FFF3DC; --bad:#C4342B; --bad-soft:#FDECEA;
+ --draft:#6B4FD8; --draft-soft:#F0EDFC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1680px;height:1050px;overflow:hidden}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.app{display:grid;grid-template-columns:272px 1fr;width:1680px;height:1050px}
+/* sidebar */
+.side{background:var(--side);color:#E6E8EE;padding:24px 18px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:12px;padding:0 6px 20px;border-bottom:1px solid #26303F;margin-bottom:18px}
+.logo .mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#7C6CF5,#4B3FD1);display:grid;place-items:center}
+.logo b{font-size:21px;font-weight:800;display:block;line-height:1.25;color:#fff}
+.logo span{font-size:14px;color:#9AA3B5}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:#C3C9D6;font-weight:600;font-size:16.5px;margin-bottom:3px}
+.nav.on{background:#26324A;color:#fff;font-weight:800}
+.nav svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .cnt{margin-inline-start:auto;font-size:13.5px;font-weight:800;background:#3A4560;color:#fff;border-radius:999px;padding:0 9px;line-height:24px}
+.nav .cnt.hot{background:#E0567A}
+.side .lbl{font-size:14px;color:#8C95A8;padding:20px 14px 8px;font-weight:700}
+.bitem{display:flex;align-items:center;gap:11px;padding:9px 14px;border-radius:12px;color:#D3D8E2;font-size:16px;font-weight:600}
+.bitem.on{background:var(--side2);color:#fff}
+.bdot{width:14px;height:14px;border-radius:5px;flex:none}
+.bitem small{margin-inline-start:auto;font-size:13.5px;color:#8C95A8}
+.user{margin-top:auto;display:flex;align-items:center;gap:12px;padding:16px 8px 0;border-top:1px solid #26303F}
+.avatar{width:42px;height:42px;border-radius:50%;background:#7C6CF5;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.user b{font-size:16px;display:block;color:#fff}.user span{font-size:14px;color:#9AA3B5}
+/* main */
+.main{display:flex;flex-direction:column;min-width:0}
+.top{height:84px;display:flex;align-items:center;gap:18px;padding:0 28px;background:#fff;border-bottom:1px solid var(--line)}
+.top h1{font-size:26px;font-weight:800;line-height:1.25}
+.top .sub{font-size:15px;color:var(--muted);margin-top:1px}
+.top .spacer{flex:1}
+.scope{display:flex;align-items:center;gap:6px;background:#F2F4F7;border:1px solid var(--line);border-radius:14px;padding:5px}
+.scope .s{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:10px;font-size:15.5px;font-weight:700;color:#3A4150}
+.scope .s.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,26,40,.12)}
+.scope .s.on.all{background:var(--side);color:#fff}
+.lang{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:800;font-size:15px;color:#3A4150;background:#fff}
+.brandbar{height:6px}
+.content{padding:22px 28px 24px;flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px;line-height:1.4}
+.card h2 .hint{margin-inline-start:auto;font-size:14.5px;color:var(--muted);font-weight:600}
+h3{font-size:17px;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:9px 18px;font-weight:800;font-size:15.5px;border:1px solid transparent;font-family:inherit;white-space:nowrap}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.dark{background:var(--side);color:#fff}
+.btn.ghost{background:#fff;border-color:#CFD5DF;color:var(--ink)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.sm{padding:6px 13px;font-size:14.5px;border-radius:9px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;font-size:14.5px;font-weight:700;background:#F2F4F7;color:#3A4150;border:1px solid var(--line);white-space:nowrap;line-height:1.6}
+.pill.ok{background:var(--ok-soft);color:var(--ok);border-color:#C6E8D3}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:#F1DDB0}
+.pill.bad{background:var(--bad-soft);color:var(--bad);border-color:#F5CFCB}
+.pill.draft{background:var(--draft-soft);color:var(--draft);border-color:#DCD5F7}
+.pill.info{background:#EAF0FE;color:#2F5BEA;border-color:#D3DEFC}
+.pill.dark{background:var(--side);color:#fff;border-color:var(--side)}
+.brand{display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 12px;border-radius:8px;font-size:14.5px;font-weight:800;white-space:nowrap;line-height:1.6}
+.brand::before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor;opacity:.9}
+.brand.nem{background:var(--nem-soft);color:var(--nem)}
+.brand.tot{background:var(--tot-soft);color:#C23E63}
+.brand.wah{background:var(--wah-soft);color:#0B7A70}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+.row{display:flex;align-items:center;gap:10px}
+.grid{display:grid;gap:18px}
+
+.scope .s.on:not(.all){background:var(--side);color:#fff}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wk{font-size:19px;font-weight:800}
+.legend{gap:8px}
+.camp{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:15.5px}
+.camp b{font-size:16px}
+.camp-i{font-size:15px;font-weight:700;border-radius:9px;padding:3px 12px}
+.camp-i.tot{background:var(--tot-soft);color:#C23E63}.camp-i.nem{background:var(--nem-soft);color:var(--nem)}.camp-i.wah{background:var(--wah-soft);color:#0B7A70}
+.plan-grid{display:grid;grid-template-columns:1fr 420px;gap:18px;flex:1;min-height:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.day{display:flex;flex-direction:column;gap:10px;min-width:0}
+.d-h{text-align:center;padding:6px 0 10px;border-bottom:2px solid var(--line)}
+.d-h b{display:block;font-size:17px;font-weight:800}
+.d-h span{font-size:14.5px;color:var(--muted)}
+.day.today .d-h{border-bottom-color:var(--accent)}
+.day.today .d-h b{color:var(--accent)}
+.ev{border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;border:1px solid transparent}
+.ev.nem{background:var(--nem-soft);border-color:#D3DEFC}
+.ev.tot{background:var(--tot-soft);border-color:#F6C3D1}
+.ev.wah{background:var(--wah-soft);border-color:#C5E9E5}
+.ev b{font-size:15px;line-height:1.45;font-weight:800}
+.ev .brand{font-size:13.5px;padding:1px 8px;background:#fff}
+.ev-bot{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.ev-bot .muted{font-size:14px;font-weight:700}
+.ev .pill{font-size:13.5px;background:#fff}
+.side-plan{display:flex;flex-direction:column;gap:16px;min-height:0}
+.side-plan .card{padding:16px 18px}
+.steps-b{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.sb{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:700;color:#3A4150}
+.sb b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ECEEF3;font-size:14px;flex:none}
+.sb.done b{background:var(--ok);color:#fff}
+.sb.on{color:var(--accent)}.sb.on b{background:var(--accent);color:#fff}
+.prog{height:8px;background:#ECEEF3;border-radius:99px;margin:12px 0 6px;overflow:hidden}
+.prog i{display:block;height:100%;background:#E0567A}
+.pl{display:grid;grid-template-columns:1fr 120px 44px;align-items:center;gap:10px;margin-top:10px;font-size:15.5px;font-weight:700}
+.bar{height:10px;background:#F1F2F6;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%}
+.pl b{text-align:left}
+.idea{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EEF0F4}
+.idea>b{width:30px;height:30px;border-radius:9px;background:#FDEDF2;color:#C23E63;display:grid;place-items:center}
+.idea strong{display:block;font-size:15.5px;line-height:1.45}
+.idea span:not(.pill){font-size:14px;color:var(--muted)}
+.ideas .btn{margin-top:12px}
+.cal{flex:1;min-height:0}
+.bottom-plan{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:18px}
+.bottom-plan .card{padding:14px 18px}
+.steps-b{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.ev b{font-size:16px}
+.ev .brand{font-size:14.5px}
+.ev .pill{font-size:14.5px}
+.ev-bot{flex-direction:row;align-items:center;justify-content:space-between;width:100%}
+.idea strong{font-size:15.5px}
+</style></head><body><div class="app">
+<aside class="side">
+ <div class="logo"><div class="mark"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M20 12h-2"/></svg></div><div><b>مركز المحتوى</b><span>إدارة السوشيال ميديا</span></div></div>
+ <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4z"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14h3M13 14h3M8 17h3"/></svg>لوحة اليوم</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>البراندات والحسابات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>صحة الحسابات<span class="cnt">٣</span></div>
+<div class="nav on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg>خطة المحتوى والتقويم</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>إنتاج المحتوى</div>
+<div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>مكتبة الوسائط</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>الكتالوج والعروض</div>
+<div class="lbl">المتابعة والنتائج</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 13l2 2 4-4"/></svg>المراجعة والاعتماد<span class="cnt">٧</span></div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>صندوق الوارد<span class="cnt hot">١٢</span></div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التحليلات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 4V6l-7 4z"/><path d="M18 9a4 4 0 010 6"/></svg>الإعلانات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>سجل النشاط</div>
+ <div class="lbl">البراندات</div>
+ <div class="bitem"><span class="bdot" style="background:#2F5BEA"></span>نمدار</div>
+<div class="bitem"><span class="bdot" style="background:#E0567A"></span>توتي ستور</div>
+<div class="bitem"><span class="bdot" style="background:#0E9488"></span>واحة العناية</div>
+ <div class="user"><div class="avatar">أ</div><div><b>أحمد محمود</b><span>يعتمد كل نشر ورد</span></div></div>
+</aside>
+<main class="main">
+ <header class="top"><div><h1>خطة المحتوى والتقويم</h1><div class="sub">تقويم موحّد لكل البراندات · الأسبوع بيبدأ الاتنين</div></div><div class="spacer"></div><div class="scope"><div class="s all on">كل البراندات</div><div class="s"><span class="bdot" style="background:#2F5BEA;width:11px;height:11px;border-radius:4px"></span>نمدار</div><div class="s"><span class="bdot" style="background:#E0567A;width:11px;height:11px;border-radius:4px"></span>توتي ستور</div><div class="s"><span class="bdot" style="background:#0E9488;width:11px;height:11px;border-radius:4px"></span>واحة العناية</div></div><div class="lang">EN</div></header>
+ <div class="brandbar" style="background:linear-gradient(to left,#2F5BEA 0 33.3%,#E0567A 33.3% 66.6%,#0E9488 66.6%)"></div>
+ <section class="content">
+<div class="toolbar">
+ <div class="row"><button class="btn ghost sm">الأسبوع السابق</button><b class="wk">٢٨ ديسمبر ٢٠٢٦ – ٣ يناير ٢٠٢٧</b><button class="btn ghost sm">الأسبوع الجاي</button></div>
+ <div class="row legend"><span class="brand nem">نمدار</span><span class="brand tot">توتي ستور</span><span class="brand wah">واحة العناية</span></div>
+ <div class="row"><span class="pill dark">أسبوعي</span><span class="pill">شهري</span><button class="btn primary">جلسة تجهيز الأسبوع</button></div>
+</div>
+<div class="camp"><b>الحملات:</b><span class="camp-i tot">توتي ستور · عرض الشتاء · لحد ٣١ ديسمبر</span><span class="camp-i nem">نمدار · محتوى بداية السنة · ١–١٥ يناير</span><span class="camp-i wah">واحة العناية · عروض يناير · من ٥ يناير</span></div>
+<div class="cal"><div class="day today"><div class="d-h"><b>الاثنين</b><span>٢٨ ديسمبر</span></div><div class="ev nem"><div class="ev-top"><span class="brand nem">نمدار</span></div><b>كاروسيل: ٣ أخطاء بتبطّأ تسليم أي موقع</b><div class="ev-bot"><span class="muted">١٠:٠٠ ص</span><span class="pill draft">مستني اعتماد</span></div></div><div class="ev tot"><div class="ev-top"><span class="brand tot">توتي ستور</span></div><b>ستوري: إطلالة الأسبوع</b><div class="ev-bot"><span class="muted">٨:٠٠ م</span><span class="pill info">مجدول</span></div></div></div><div class="day"><div class="d-h"><b>الثلاثاء</b><span>٢٩ ديسمبر</span></div><div class="ev tot"><div class="ev-top"><span class="brand tot">توتي ستور</span></div><b>كاروسيل: عرض الشتاء — خصم ٢٠٪</b><div class="ev-bot"><span class="muted">٧:٠٠ م</span><span class="pill draft">مستني اعتماد</span></div></div><div class="ev wah"><div class="ev-top"><span class="brand wah">واحة العناية</span></div><b>بوست: روتين العناية قبل المناسبة</b><div class="ev-bot"><span class="muted">٦:٠٠ م</span><span class="pill draft">مستني اعتماد</span></div></div></div><div class="day"><div class="d-h"><b>الأربعاء</b><span>٣٠ ديسمبر</span></div><div class="ev nem"><div class="ev-top"><span class="brand nem">نمدار</span></div><b>ريلز: قبل وبعد إعادة تصميم متجر</b><div class="ev-bot"><span class="muted">١:٠٠ م</span><span class="pill ok">معتمد</span></div></div><div class="ev tot"><div class="ev-top"><span class="brand tot">توتي ستور</span></div><b>بوست: دليل مقاسات الأطفال</b><div class="ev-bot"><span class="muted">٨:٠٠ م</span><span class="pill draft">مسودة</span></div></div></div><div class="day"><div class="d-h"><b>الخميس</b><span>٣١ ديسمبر</span></div><div class="ev wah"><div class="ev-top"><span class="brand wah">واحة العناية</span></div><b>ريلز: ٣ خطوات لبشرة مرتاحة</b><div class="ev-bot"><span class="muted">٥:٠٠ م</span><span class="pill ">فكرة</span></div></div><div class="ev tot"><div class="ev-top"><span class="brand tot">توتي ستور</span></div><b>ستوري: آخر يوم في عرض الشتاء</b><div class="ev-bot"><span class="muted">٩:٠٠ م</span><span class="pill ">فكرة</span></div></div></div><div class="day"><div class="d-h"><b>الجمعة</b><span>١ يناير</span></div><div class="ev nem"><div class="ev-top"><span class="brand nem">نمدار</span></div><b>بوست نصي: خطة ٢٠٢٧ لأي مشروع رقمي</b><div class="ev-bot"><span class="muted">١٢:٠٠ م</span><span class="pill draft">مسودة</span></div></div></div><div class="day"><div class="d-h"><b>السبت</b><span>٢ يناير</span></div><div class="ev tot"><div class="ev-top"><span class="brand tot">توتي ستور</span></div><b>كاروسيل: تشكيلة المدرسة</b><div class="ev-bot"><span class="muted">٧:٠٠ م</span><span class="pill ">فكرة</span></div></div><div class="ev wah"><div class="ev-top"><span class="brand wah">واحة العناية</span></div><b>بوست: مواعيد الحجز الجديدة</b><div class="ev-bot"><span class="muted">٦:٠٠ م</span><span class="pill ">فكرة</span></div></div></div><div class="day"><div class="d-h"><b>الأحد</b><span>٣ يناير</span></div><div class="ev nem"><div class="ev-top"><span class="brand nem">نمدار</span></div><b>كاروسيل: أسئلة قبل ما تطلب موقع</b><div class="ev-bot"><span class="muted">١١:٠٠ ص</span><span class="pill ">فكرة</span></div></div></div></div>
+<div class="bottom-plan">
+  <div class="card batch">
+   <h2><span class="brand tot">توتي ستور</span>جلسة تجهيز الأسبوع</h2>
+   <div class="steps-b">
+    <div class="sb done"><b>✓</b>مراجعة الخطة والكتالوج</div>
+    <div class="sb done"><b>✓</b>اختيار الأفكار والخطافات</div>
+    <div class="sb on"><b>٣</b>الإنتاج والتكييف</div>
+    <div class="sb"><b>٤</b>قائمة الإيقاف</div>
+    <div class="sb"><b>٥</b>الاعتماد والجدولة</div>
+   </div>
+   <div class="prog"><i style="width:45%"></i></div>
+   <div class="muted small">٥ من ١١ قطعة محتوى جاهزة للمراجعة</div>
+  </div>
+  <div class="card pillars">
+   <h2>أعمدة محتوى توتي ستور <span class="hint">هدف الشهر: مبيعات</span></h2>
+   <div class="pl"><span>العروض والمنتجات</span><div class="bar"><i style="width:40%;background:#E0567A"></i></div><b>٤٠٪</b></div>
+   <div class="pl"><span>نصائح للأمهات (حفظ ومشاركة)</span><div class="bar"><i style="width:35%;background:#F0A0B6"></i></div><b>٣٥٪</b></div>
+   <div class="pl"><span>إطلالات وتنسيقات</span><div class="bar"><i style="width:25%;background:#F6C6A8"></i></div><b>٢٥٪</b></div>
+  </div>
+  <div class="card ideas">
+   <h2>أفكار مقترحة <span class="hint">مرتبة حسب الطلب ÷ المجهود</span></h2>
+   <div class="idea"><b>١</b><div><strong>دليل: إزاي تختاري مقاس طفلك من غير ما ترجّعي القطعة</strong><span>طلب عالي · مجهود منخفض · كاروسيل</span></div><span class="pill ok">٩٫٢</span></div>
+   <div class="idea"><b>٢</b><div><strong>٥ خامات تنفع للشتا وإزاي تفرقي بينهم</strong><span>طلب عالي · مجهود متوسط · ريلز</span></div><span class="pill ok">٨٫١</span></div>
+   <div class="idea"><b>٣</b><div><strong>إطلالة المدرسة بقطعتين بس</strong><span>طلب متوسط · مجهود منخفض · صورة</span></div><span class="pill">٧٫٤</span></div>
+   <button class="btn ghost sm">إضافة الفكرة للخطة كمسودة</button>
+  </div>
+ </div>
+ </section>
+</main></div></body></html>

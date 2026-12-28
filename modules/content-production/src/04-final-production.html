@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الإنتاج النهائي بالفيديو والصوت</title>
+<link rel="stylesheet" href="base.css"><style>
+.content{gap:12px;padding-top:16px}
+.card{padding:13px 16px}
+.grid4{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.player{position:relative;border-radius:14px;overflow:hidden;margin-top:10px;height:318px;background:#111}
+.player img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.player .play{position:absolute;inset:0;display:grid;place-items:center}
+.player .play span{width:64px;height:64px;border-radius:50%;background:rgba(242,179,61,.95);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.player .bar{position:absolute;left:14px;right:14px;bottom:12px;display:flex;align-items:center;gap:10px;color:#fff;font-size:12px;font-weight:700}
+.player .track{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.35);position:relative}
+.player .track i{position:absolute;right:0;top:0;bottom:0;width:46%;background:#F2B33D;border-radius:4px}
+.player .badge{position:absolute;top:12px;right:12px;background:rgba(23,26,36,.82);color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:8px}
+.vtabs{display:flex;gap:8px;margin-top:10px}
+.vt{flex:1;border:1.5px solid #E6E2DA;border-radius:10px;padding:7px 10px;text-align:center;font-weight:800;font-size:12.5px;background:#fff}
+.vt small{display:block;font-weight:600;font-size:10.5px;color:#6E7180}
+.vt.on{background:#171A24;color:#fff;border-color:#171A24}
+.vt.on small{color:#C9CBD6}
+.tl{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.tlrow{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center}
+.tlrow .lb{font-size:11.5px;font-weight:800;color:#555866}
+.clips{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.clip{height:44px;border-radius:7px;overflow:hidden;position:relative}
+.clip img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.clip span{position:absolute;bottom:2px;right:3px;font-size:9.5px;font-weight:800;color:#fff;background:rgba(23,26,36,.75);border-radius:4px;padding:0 4px}
+.wave{height:30px;border-radius:7px;display:flex;align-items:center;gap:2px;padding:0 6px;overflow:hidden}
+.wave i{flex:1;border-radius:2px;display:block}
+.audio .wave{background:#F1E7F7}.audio .wave i{background:#8E5BB5}
+.music .wave{background:#FFF1CC}.music .wave i{background:#D9A02A}
+.sfx .wave{background:#E3F2E8}.sfx .wave i{background:#3E9A63}
+.qa{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.qa div{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;padding:6px 0;border-bottom:1px dashed #E6E2DA}
+.qa div:last-child{border-bottom:0}
+.qa b{width:18px;height:18px;border-radius:50%;background:#1F7A45;color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
+.qa b.w{background:#F2B33D;color:#171A24}
+.qa span{margin-inline-start:auto;font-size:11px;color:#6E7180;font-weight:700}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.out{border:1px solid #ECE8E0;border-radius:10px;padding:8px 10px;background:#FCFBF9}
+.out b{display:block;font-size:12.5px;font-weight:800}
+.out span{font-size:11px;color:#6E7180;font-weight:600}
+.sizes{display:flex;gap:8px;margin-top:10px}
+.sz{flex:1;border:1.5px solid #E6E2DA;border-radius:10px;padding:7px 6px;text-align:center;background:#fff}
+.sz.on{border-color:#171A24;box-shadow:inset 0 0 0 1px #171A24}
+.sz .box{margin:0 auto 5px;border:2px solid #8A8D9A;border-radius:3px}
+.sz.on .box{border-color:#E0633A}
+.sz b{font-size:12px;font-weight:800;display:block}
+.sz span{font-size:10.5px;color:#6E7180;font-weight:600}
+.vers{display:flex;gap:6px;margin-top:8px}
+.foot{display:flex;align-items:center;justify-content:space-between;padding:10px 0 14px;flex:none}
+.foot .note{font-size:12.5px;color:#6E7180}
+</style></head>
+<body><div class="app">
+<aside class="side">
+  <div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></div><div><b>مصنع البروبجاندا</b><span>استوديو الصور والفيديو والصوت</span></div></div>
+  <div class="nav"><i></i>إنشاء طلب جديد</div>
+  <div class="nav"><i></i>المشاريع<small>٣</small></div>
+  <div class="nav"><i></i>الشخصيات والأماكن</div>
+  <div class="nav"><i></i>السيناريو والستوري بورد</div>
+  <div class="nav on"><i></i>الإنتاج النهائي</div>
+  <div class="nav"><i></i>مكتبة الأصول</div>
+  <div class="lbl">المشروع الحالي</div>
+  <div class="proj"><b>الأبطال الخارقين وملابس الأطفال</b><span>PF-0142 · الإصدار v2</span></div>
+  <div class="user"><div class="avatar">أ</div><div><b>أحمد محمود</b><span>المدير الإبداعي</span></div></div>
+</aside>
+<main class="main">
+  <header class="top"><div><h1>الإنتاج النهائي بالفيديو والصوت</h1><div class="sub">راجع الفيديو والصوت، واعتمد النسخة النهائية، ونزّل ملفات التسليم</div></div><div class="steps"><div class="step done"><b>✓</b>إنشاء الطلب</div><div class="step done"><b>✓</b>الشخصيات والأماكن</div><div class="step done"><b>✓</b>السيناريو والستوري بورد</div><div class="step on"><b>٤</b>الإنتاج النهائي</div></div></header>
+  <section class="content">
+<div class="grid4">
+  <div class="col">
+    <div class="card">
+      <h2>المعاينة النهائية <span class="chip warn">نسخة المراجعة v2 · بانتظار اعتمادك</span></h2>
+      <div class="vtabs">
+        <div class="vt on">فيديو بشخصيات ثابتة<small>الأب والأم والأولاد بنفس الشكل</small></div>
+        <div class="vt">فيديو احترافي<small>إخراج سينمائي</small></div>
+        <div class="vt">فيديو عادي<small>نسخة سريعة للسوشيال</small></div>
+      </div>
+      <div class="player">
+        <img src="../assets/scene6-named.jpg">
+        
+        <div class="play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#171A24"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
+        <div class="bar"><span>٠٠:٣٠</span><div class="track"><i></i></div><span>٠٠:١٤</span></div>
+      </div>
+    </div>
+    <div class="card" style="flex:1">
+      <h2>التايم لاين <span class="hint">٦ لقطات · ٣٠ ثانية</span></h2>
+      <div class="tl">
+        <div class="tlrow"><div class="lb">الفيديو</div><div class="clips"><div class="clip"><img src="../assets/scene1-src.jpg"><span>١</span></div><div class="clip"><img src="../assets/scene2-src.jpg"><span>٢</span></div><div class="clip"><img src="../assets/scene3-named.jpg"><span>٣</span></div><div class="clip"><img src="../assets/scene4-src.jpg"><span>٤</span></div><div class="clip"><img src="../assets/scene5-src.jpg"><span>٥</span></div><div class="clip"><img src="../assets/scene6-named.jpg"><span>٦</span></div></div></div>
+        <div class="tlrow audio"><div class="lb">الحوار والتعليق</div><div class="wave"><i style="height:22px"></i><i style="height:26px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:21px"></i><i style="height:25px"></i><i style="height:25px"></i><i style="height:13px"></i><i style="height:14px"></i><i style="height:25px"></i><i style="height:25px"></i><i style="height:21px"></i><i style="height:6px"></i><i style="height:19px"></i><i style="height:26px"></i><i style="height:23px"></i><i style="height:15px"></i><i style="height:12px"></i><i style="height:23px"></i><i style="height:26px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:17px"></i><i style="height:26px"></i><i style="height:26px"></i><i style="height:13px"></i><i style="height:15px"></i><i style="height:22px"></i><i style="height:26px"></i><i style="height:21px"></i><i style="height:7px"></i><i style="height:21px"></i><i style="height:24px"></i><i style="height:23px"></i><i style="height:16px"></i><i style="height:13px"></i><i style="height:25px"></i><i style="height:24px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:26px"></i><i style="height:21px"></i><i style="height:14px"></i><i style="height:17px"></i><i style="height:23px"></i><i style="height:26px"></i><i style="height:17px"></i><i style="height:9px"></i><i style="height:22px"></i><i style="height:25px"></i><i style="height:24px"></i><i style="height:11px"></i><i style="height:15px"></i><i style="height:26px"></i><i style="height:25px"></i><i style="height:20px"></i><i style="height:7px"></i><i style="height:20px"></i><i style="height:26px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:13px"></i><i style="height:24px"></i><i style="height:26px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:26px"></i><i style="height:25px"></i></div></div>
+        <div class="tlrow music"><div class="lb">الموسيقى</div><div class="wave"><i style="height:12px"></i><i style="height:16px"></i><i style="height:25px"></i><i style="height:26px"></i><i style="height:15px"></i><i style="height:13px"></i><i style="height:20px"></i><i style="height:26px"></i><i style="height:23px"></i><i style="height:9px"></i><i style="height:19px"></i><i style="height:23px"></i><i style="height:25px"></i><i style="height:18px"></i><i style="height:11px"></i><i style="height:23px"></i><i style="height:24px"></i><i style="height:21px"></i><i style="height:12px"></i><i style="height:17px"></i><i style="height:26px"></i><i style="height:22px"></i><i style="height:16px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:26px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:25px"></i><i style="height:14px"></i><i style="height:13px"></i><i style="height:25px"></i><i style="height:25px"></i><i style="height:22px"></i><i style="height:7px"></i><i style="height:19px"></i><i style="height:26px"></i><i style="height:23px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:23px"></i><i style="height:26px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:17px"></i><i style="height:26px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:21px"></i><i style="height:26px"></i><i style="height:22px"></i><i style="height:8px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:24px"></i><i style="height:17px"></i><i style="height:13px"></i><i style="height:24px"></i><i style="height:24px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:16px"></i><i style="height:22px"></i></div></div>
+        <div class="tlrow sfx"><div class="lb">المؤثرات</div><div class="wave"><i style="height:23px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:26px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:24px"></i><i style="height:26px"></i><i style="height:16px"></i><i style="height:10px"></i><i style="height:23px"></i><i style="height:25px"></i><i style="height:23px"></i><i style="height:10px"></i><i style="height:17px"></i><i style="height:26px"></i><i style="height:24px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:22px"></i><i style="height:26px"></i><i style="height:21px"></i><i style="height:12px"></i><i style="height:15px"></i><i style="height:25px"></i><i style="height:26px"></i><i style="height:16px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:26px"></i><i style="height:24px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:23px"></i><i style="height:25px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:23px"></i><i style="height:24px"></i><i style="height:22px"></i><i style="height:13px"></i><i style="height:16px"></i><i style="height:26px"></i><i style="height:23px"></i><i style="height:17px"></i><i style="height:14px"></i><i style="height:21px"></i><i style="height:26px"></i><i style="height:19px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:12px"></i><i style="height:24px"></i><i style="height:25px"></i><i style="height:22px"></i><i style="height:8px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:24px"></i><i style="height:17px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:26px"></i><i style="height:20px"></i><i style="height:11px"></i></div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+        <span class="chip">لهجة مصرية</span><span class="chip">صوت ثابت لكل شخصية</span><span class="chip">الموسيقى بتوطى وقت الكلام</span>
+        <div class="btn ghost" style="margin-inline-start:auto;padding:6px 12px;font-size:12px">تعديل الصوت</div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card">
+      <h2>فحص الجودة قبل التسليم <span class="chip ok">٥ من ٦</span></h2>
+      <div class="qa">
+        <div><b>✓</b>ثبات ملامح وزي الشخصيات في كل اللقطات<span>مطابق للشيتات</span></div>
+        <div><b>✓</b>واجهة «نجوم الصغار» واضحة ومقروءة<span>المشهد ٣ و٦</span></div>
+        <div><b>✓</b>ملابس الأطفال مطابقة للمرجع<span>دمج المنتج</span></div>
+        <div><b>✓</b>وضوح الحوار المصري وتوازن الصوت<span>الحوار فوق الموسيقى</span></div>
+        <div><b>✓</b>النص العربي سليم ومن اليمين للشمال<span>شاشة الختام</span></div>
+        <div><b class="w">!</b>مراجعة حركة القفزة في المشهد ٢<span>اختياري</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>مقاسات المنصات</h2>
+      <div class="sizes">
+        <div class="sz on"><div class="box" style="width:40px;height:23px"></div><b>16:9</b><span>يوتيوب وويب</span></div>
+        <div class="sz"><div class="box" style="width:18px;height:32px"></div><b>9:16</b><span>ريلز وتيك توك</span></div>
+        <div class="sz"><div class="box" style="width:24px;height:30px"></div><b>4:5</b><span>بوست إنستجرام</span></div>
+        <div class="sz"><div class="box" style="width:28px;height:28px"></div><b>1:1</b><span>مربع</span></div>
+      </div>
+    </div>
+    <div class="card" style="flex:1">
+      <h2>ملفات التسليم <span class="hint">بعد الاعتماد النهائي</span></h2>
+      <div class="outs">
+        <div class="out"><b>الفيديو الماستر</b><span>MP4 · 1080p · بالصوت</span></div>
+        <div class="out"><b>نسخة بدون موسيقى</b><span>للتعديل لاحقًا</span></div>
+        <div class="out"><b>مسارات الصوت</b><span>حوار · موسيقى · مؤثرات</span></div>
+        <div class="out"><b>صور وموكاب المنتج</b><span>PNG · ملابس الأطفال</span></div>
+        <div class="out"><b>ستوري بورد PDF</b><span>النسخة المعتمدة</span></div>
+        <div class="out"><b>حفظ في المكتبة</b><span>الشخصيات والأماكن والمنتج</span></div>
+      </div>
+      <div class="vers"><span class="chip">v1</span><span class="chip sel">v2 · الحالية</span><span class="chip">النسخ القديمة محفوظة</span></div>
+    </div>
+  </div>
+</div>
+<div class="foot">
+  <div class="note">البوابة ٤: التصدير والحفظ في المكتبة بعد اعتمادك للنسخة النهائية فقط.</div>
+  <div style="display:flex;gap:10px"><div class="btn ghost">تعديل مشهد واحد</div><div class="btn dark">تنزيل ملفات التسليم</div><div class="btn primary">الاعتماد النهائي ←</div></div>
+</div></section>
+</main>
+</div></body></html>

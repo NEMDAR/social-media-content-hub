@@ -1,0 +1,185 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لوحة اليوم</title>
+<style>@font-face{font-family:'Cairo';src:local('Cairo');font-weight:200 1000;}
+:root{
+ --bg:#F2F4F7; --card:#fff; --line:#E1E5EC; --ink:#151A24; --muted:#5B6272; --soft:#6E7585;
+ --side:#111827; --side2:#1B2433; --accent:#5B4BE0; --accent-soft:#EEECFC;
+ --nem:#2F5BEA; --nem-soft:#EAF0FE; --tot:#E0567A; --tot-soft:#FDEDF2; --wah:#0E9488; --wah-soft:#E4F6F4;
+ --ok:#17824B; --ok-soft:#E6F5EC; --warn:#A8650A; --warn-soft:#FFF3DC; --bad:#C4342B; --bad-soft:#FDECEA;
+ --draft:#6B4FD8; --draft-soft:#F0EDFC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1680px;height:1050px;overflow:hidden}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.app{display:grid;grid-template-columns:272px 1fr;width:1680px;height:1050px}
+/* sidebar */
+.side{background:var(--side);color:#E6E8EE;padding:24px 18px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:12px;padding:0 6px 20px;border-bottom:1px solid #26303F;margin-bottom:18px}
+.logo .mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#7C6CF5,#4B3FD1);display:grid;place-items:center}
+.logo b{font-size:21px;font-weight:800;display:block;line-height:1.25;color:#fff}
+.logo span{font-size:14px;color:#9AA3B5}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:#C3C9D6;font-weight:600;font-size:16.5px;margin-bottom:3px}
+.nav.on{background:#26324A;color:#fff;font-weight:800}
+.nav svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .cnt{margin-inline-start:auto;font-size:13.5px;font-weight:800;background:#3A4560;color:#fff;border-radius:999px;padding:0 9px;line-height:24px}
+.nav .cnt.hot{background:#E0567A}
+.side .lbl{font-size:14px;color:#8C95A8;padding:20px 14px 8px;font-weight:700}
+.bitem{display:flex;align-items:center;gap:11px;padding:9px 14px;border-radius:12px;color:#D3D8E2;font-size:16px;font-weight:600}
+.bitem.on{background:var(--side2);color:#fff}
+.bdot{width:14px;height:14px;border-radius:5px;flex:none}
+.bitem small{margin-inline-start:auto;font-size:13.5px;color:#8C95A8}
+.user{margin-top:auto;display:flex;align-items:center;gap:12px;padding:16px 8px 0;border-top:1px solid #26303F}
+.avatar{width:42px;height:42px;border-radius:50%;background:#7C6CF5;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.user b{font-size:16px;display:block;color:#fff}.user span{font-size:14px;color:#9AA3B5}
+/* main */
+.main{display:flex;flex-direction:column;min-width:0}
+.top{height:84px;display:flex;align-items:center;gap:18px;padding:0 28px;background:#fff;border-bottom:1px solid var(--line)}
+.top h1{font-size:26px;font-weight:800;line-height:1.25}
+.top .sub{font-size:15px;color:var(--muted);margin-top:1px}
+.top .spacer{flex:1}
+.scope{display:flex;align-items:center;gap:6px;background:#F2F4F7;border:1px solid var(--line);border-radius:14px;padding:5px}
+.scope .s{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:10px;font-size:15.5px;font-weight:700;color:#3A4150}
+.scope .s.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,26,40,.12)}
+.scope .s.on.all{background:var(--side);color:#fff}
+.lang{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:800;font-size:15px;color:#3A4150;background:#fff}
+.brandbar{height:6px}
+.content{padding:22px 28px 24px;flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px;line-height:1.4}
+.card h2 .hint{margin-inline-start:auto;font-size:14.5px;color:var(--muted);font-weight:600}
+h3{font-size:17px;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:9px 18px;font-weight:800;font-size:15.5px;border:1px solid transparent;font-family:inherit;white-space:nowrap}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.dark{background:var(--side);color:#fff}
+.btn.ghost{background:#fff;border-color:#CFD5DF;color:var(--ink)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.sm{padding:6px 13px;font-size:14.5px;border-radius:9px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;font-size:14.5px;font-weight:700;background:#F2F4F7;color:#3A4150;border:1px solid var(--line);white-space:nowrap;line-height:1.6}
+.pill.ok{background:var(--ok-soft);color:var(--ok);border-color:#C6E8D3}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:#F1DDB0}
+.pill.bad{background:var(--bad-soft);color:var(--bad);border-color:#F5CFCB}
+.pill.draft{background:var(--draft-soft);color:var(--draft);border-color:#DCD5F7}
+.pill.info{background:#EAF0FE;color:#2F5BEA;border-color:#D3DEFC}
+.pill.dark{background:var(--side);color:#fff;border-color:var(--side)}
+.brand{display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 12px;border-radius:8px;font-size:14.5px;font-weight:800;white-space:nowrap;line-height:1.6}
+.brand::before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor;opacity:.9}
+.brand.nem{background:var(--nem-soft);color:var(--nem)}
+.brand.tot{background:var(--tot-soft);color:#C23E63}
+.brand.wah{background:var(--wah-soft);color:#0B7A70}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+.row{display:flex;align-items:center;gap:10px}
+.grid{display:grid;gap:18px}
+
+.scope .s.on:not(.all){background:var(--side);color:#fff}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:16px}
+.k-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:800}
+.kpi b{font-size:32px;font-weight:800;line-height:1.1;display:block}
+.kpi span{font-size:16px;color:var(--muted);font-weight:600}
+.today-grid{display:grid;grid-template-columns:1fr 440px;gap:18px;flex:1;min-height:0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:0}
+.bcol{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;border-top:6px solid #ccc}
+.bcol.nem{border-top-color:#2F5BEA}.bcol.tot{border-top-color:#E0567A}.bcol.wah{border-top-color:#0E9488}
+.bhead{display:flex;align-items:center;gap:10px;padding:2px 4px 10px;border-bottom:1px solid var(--line)}
+.bhead .bdot{width:16px;height:16px;border-radius:5px}
+.bhead b{font-size:19px;font-weight:800;display:block;line-height:1.3}
+.bhead span:not(.bdot):not(.pill){font-size:14px;color:var(--muted)}
+.bhead .pill{margin-inline-start:auto}
+.task{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;background:#FBFCFD}
+.task.sel{border:2px solid #E0567A;background:#FFF7F9;padding:11px 13px}
+.t-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.t-title{font-size:16.5px;font-weight:800;line-height:1.45}
+.drawer{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-top:6px solid #E0567A}
+.d-head h2{font-size:20px;margin-top:8px}
+.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slide{aspect-ratio:4/5;border-radius:12px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:800;font-size:16px;line-height:1.4}
+.s1{background:linear-gradient(160deg,#F29AB1,#C23E63)}.s2{background:linear-gradient(160deg,#F6C6A8,#D98A62)}.s3{background:linear-gradient(160deg,#9CC7E8,#4E7FB0)}
+.caption{font-size:15.5px;background:#F7F8FA;border-radius:12px;padding:10px 14px;line-height:1.6}
+.check{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.c-title{font-weight:800;font-size:16.5px;display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.c-row{display:flex;align-items:center;gap:10px;font-size:15.5px}
+.c-row small{margin-inline-start:auto;color:var(--bad);font-size:14px;font-weight:700}
+.c-ok,.c-bad{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
+.c-ok{background:var(--ok-soft);color:var(--ok)}.c-bad{background:var(--bad-soft);color:var(--bad)}
+.d-actions{display:flex;gap:10px;margin-top:auto}
+.d-actions .btn.primary{margin-inline-start:auto}
+.btn[disabled]{background:#C9CDD6;color:#fff}
+.d-note{font-size:14.5px;color:var(--muted);text-align:center}
+.c-row small{display:block;margin:0;color:var(--bad);font-size:14.5px;font-weight:700}</style></head><body><div class="app">
+<aside class="side">
+ <div class="logo"><div class="mark"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M20 12h-2"/></svg></div><div><b>مركز المحتوى</b><span>إدارة السوشيال ميديا</span></div></div>
+ <div class="nav on"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4z"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14h3M13 14h3M8 17h3"/></svg>لوحة اليوم</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>البراندات والحسابات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>صحة الحسابات<span class="cnt">٣</span></div>
+<div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg>خطة المحتوى والتقويم</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>إنتاج المحتوى</div>
+<div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>مكتبة الوسائط</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>الكتالوج والعروض</div>
+<div class="lbl">المتابعة والنتائج</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 13l2 2 4-4"/></svg>المراجعة والاعتماد<span class="cnt">٧</span></div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>صندوق الوارد<span class="cnt hot">١٢</span></div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التحليلات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 4V6l-7 4z"/><path d="M18 9a4 4 0 010 6"/></svg>الإعلانات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>سجل النشاط</div>
+ <div class="lbl">البراندات</div>
+ <div class="bitem"><span class="bdot" style="background:#2F5BEA"></span>نمدار</div>
+<div class="bitem"><span class="bdot" style="background:#E0567A"></span>توتي ستور</div>
+<div class="bitem"><span class="bdot" style="background:#0E9488"></span>واحة العناية</div>
+ <div class="user"><div class="avatar">أ</div><div><b>أحمد محمود</b><span>يعتمد كل نشر ورد</span></div></div>
+</aside>
+<main class="main">
+ <header class="top"><div><h1>لوحة اليوم</h1><div class="sub">الاثنين ٢٨ ديسمبر ٢٠٢٦ · كل البراندات في نظرة واحدة</div></div><div class="spacer"></div><div class="scope"><div class="s all on">كل البراندات</div><div class="s"><span class="bdot" style="background:#2F5BEA;width:11px;height:11px;border-radius:4px"></span>نمدار</div><div class="s"><span class="bdot" style="background:#E0567A;width:11px;height:11px;border-radius:4px"></span>توتي ستور</div><div class="s"><span class="bdot" style="background:#0E9488;width:11px;height:11px;border-radius:4px"></span>واحة العناية</div></div><div class="lang">EN</div></header>
+ <div class="brandbar" style="background:linear-gradient(to left,#2F5BEA 0 33.3%,#E0567A 33.3% 66.6%,#0E9488 66.6%)"></div>
+ <section class="content">
+<div class="kpis">
+ <div class="kpi"><div class="k-ic" style="background:#F0EDFC;color:#6B4FD8">✓</div><div><b>٧</b><span>مستني اعتمادك</span></div></div>
+ <div class="kpi"><div class="k-ic" style="background:#EAF0FE;color:#2F5BEA">◷</div><div><b>٥</b><span>مجدول النهارده</span></div></div>
+ <div class="kpi"><div class="k-ic" style="background:#FDEDF2;color:#C23E63">✉</div><div><b>١٢</b><span>رسالة وتعليق محتاج رد</span></div></div>
+ <div class="kpi"><div class="k-ic" style="background:#FFF3DC;color:#A8650A">!</div><div><b>٤</b><span>تنبيه وحساب فيه مشكلة</span></div></div>
+</div>
+<div class="today-grid">
+ <div class="cols">
+  <div class="bcol nem">
+   <div class="bhead"><span class="bdot" style="background:#2F5BEA"></span><div><b>نمدار</b><span>شركة برمجة · توقيت دبي</span></div><span class="pill">٣ مهام</span></div>
+   <div class="task"><div class="t-top"><span class="pill draft">مسودة · مستني اعتماد</span><span class="muted small">لينكدإن · فيسبوك</span></div><b class="t-title">بوست: ٣ أخطاء بتبطّأ تسليم أي موقع</b><span class="muted small">كاروسيل ٥ شرايح · جاهز من إمبارح</span></div>
+   <div class="task"><div class="t-top"><span class="pill info">مجدول النهارده</span><span class="muted small">إنستجرام</span></div><b class="t-title">ريلز: قبل وبعد إعادة تصميم متجر</b><span class="muted small">٦:٠٠ م بتوقيت دبي</span></div>
+   <div class="task"><div class="t-top"><span class="pill warn">رسالة محتاجة رد</span><span class="muted small">فيسبوك</span></div><b class="t-title">استفسار عن سعر تطبيق حجوزات</b><span class="muted small">الرد المقترح جاهز كمسودة</span></div>
+  </div>
+  <div class="bcol tot">
+   <div class="bhead"><span class="bdot" style="background:#E0567A"></span><div><b>توتي ستور</b><span>ملابس أطفال · توقيت القاهرة</span></div><span class="pill">٤ مهام</span></div>
+   <div class="task sel"><div class="t-top"><span class="pill draft">مسودة · مستني اعتماد</span><span class="muted small">فيسبوك · إنستجرام</span></div><b class="t-title">كاروسيل: عرض الشتاء — خصم ٢٠٪</b><span class="muted small">مفتوح في اللوحة الجانبية ←</span></div>
+   <div class="task"><div class="t-top"><span class="pill bad">تنبيه كتالوج</span><span class="muted small">الكتالوج</span></div><b class="t-title">جاكيت مبطن مقاس ٤ سنين خلص من المخزون</b><span class="muted small">موجود في مسودتين مجدولتين</span></div>
+   <div class="task"><div class="t-top"><span class="pill warn">رسالة محتاجة رد</span><span class="muted small">واتساب بيزنس</span></div><b class="t-title">٥ استفسارات عن المقاسات والشحن</b><span class="muted small">٣ ردود مقترحة من قالب «المقاسات»</span></div>
+   <div class="task"><div class="t-top"><span class="pill info">مجدول النهارده</span><span class="muted small">إنستجرام</span></div><b class="t-title">ستوري: إطلالة الأسبوع</b><span class="muted small">٨:٠٠ م القاهرة · ٩:٠٠ م دبي</span></div>
+  </div>
+  <div class="bcol wah">
+   <div class="bhead"><span class="bdot" style="background:#0E9488"></span><div><b>واحة العناية</b><span>مركز عناية · توقيت دبي</span></div><span class="pill">٣ مهام</span></div>
+   <div class="task"><div class="t-top"><span class="pill bad">حساب فيه مشكلة</span><span class="muted small">فيسبوك</span></div><b class="t-title">مواعيد العمل مختلفة عن الموقع</b><span class="muted small">التعديل المقترح مسودة</span></div>
+   <div class="task"><div class="t-top"><span class="pill draft">مسودة · مستني اعتماد</span><span class="muted small">إنستجرام</span></div><b class="t-title">بوست: روتين العناية قبل المناسبة</b><span class="muted small">صورة ٤:٥ + كابشن</span></div>
+   <div class="task"><div class="t-top"><span class="pill warn">دعوة إدارية معلّقة</span><span class="muted small">بورتفوليو الأعمال</span></div><b class="t-title">دعوة صلاحية صفحة لسه ما اتقبلتش</b><span class="muted small">خطوة يدوية من صاحب الصفحة</span></div>
+  </div>
+ </div>
+ <aside class="drawer">
+  <div class="d-head"><div class="row"><span class="brand tot">توتي ستور</span><span class="pill draft">مسودة · إصدار ٣</span></div><h2>كاروسيل: عرض الشتاء — خصم ٢٠٪</h2><span class="muted small">فيسبوك + إنستجرام · من خطة الأسبوع · عمود «العروض»</span></div>
+  <div class="preview">
+   <div class="slide s1"><span>خصم ٢٠٪<br>على جواكت الشتاء</span></div>
+   <div class="slide s2"><span>خامات<br>دافية وناعمة</span></div>
+   <div class="slide s3"><span>اطلبي<br>قبل ما المقاسات تخلص</span></div>
+  </div>
+  <div class="caption"><b>الكابشن:</b> الشتا جه، وجواكت توتي جاهزة 🧥 خصم ٢٠٪ لحد يوم الجمعة. اختاري المقاس من اللينك في البايو.</div>
+  <div class="check">
+   <div class="c-title">قائمة الإيقاف قبل النشر <span class="pill warn">٦ من ٧</span></div>
+   <div class="c-row"><span class="c-ok">✓</span>قوة الجذب والخطاف</div>
+   <div class="c-row"><span class="c-ok">✓</span>مطابقة هوية توتي ستور</div>
+   <div class="c-row"><span class="c-ok">✓</span>صحة النص العربي</div>
+   <div class="c-row bad"><span class="c-bad">✕</span><div>صحة السعر والعرض والمخزون<small>الجاكيت المبطن مقاس ٤ سنين خلص</small></div></div>
+  </div>
+  <div class="d-actions"><button class="btn ghost">طلب تعديل</button><button class="btn ghost">فتح في المراجعة</button><button class="btn primary" disabled>اعتماد وجدولة</button></div>
+  <div class="d-note">الاعتماد مقفول لحد ما بند المخزون يتصلح. أي نشر يفضل مسودة لحد موافقتك.</div>
+ </aside>
+</div>
+ </section>
+</main></div></body></html>

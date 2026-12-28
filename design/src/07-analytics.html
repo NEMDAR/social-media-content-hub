@@ -1,0 +1,179 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>التحليلات</title>
+<style>@font-face{font-family:'Cairo';src:local('Cairo');font-weight:200 1000;}
+:root{
+ --bg:#F2F4F7; --card:#fff; --line:#E1E5EC; --ink:#151A24; --muted:#5B6272; --soft:#6E7585;
+ --side:#111827; --side2:#1B2433; --accent:#5B4BE0; --accent-soft:#EEECFC;
+ --nem:#2F5BEA; --nem-soft:#EAF0FE; --tot:#E0567A; --tot-soft:#FDEDF2; --wah:#0E9488; --wah-soft:#E4F6F4;
+ --ok:#17824B; --ok-soft:#E6F5EC; --warn:#A8650A; --warn-soft:#FFF3DC; --bad:#C4342B; --bad-soft:#FDECEA;
+ --draft:#6B4FD8; --draft-soft:#F0EDFC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1680px;height:1050px;overflow:hidden}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.app{display:grid;grid-template-columns:272px 1fr;width:1680px;height:1050px}
+/* sidebar */
+.side{background:var(--side);color:#E6E8EE;padding:24px 18px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:12px;padding:0 6px 20px;border-bottom:1px solid #26303F;margin-bottom:18px}
+.logo .mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#7C6CF5,#4B3FD1);display:grid;place-items:center}
+.logo b{font-size:21px;font-weight:800;display:block;line-height:1.25;color:#fff}
+.logo span{font-size:14px;color:#9AA3B5}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:#C3C9D6;font-weight:600;font-size:16.5px;margin-bottom:3px}
+.nav.on{background:#26324A;color:#fff;font-weight:800}
+.nav svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .cnt{margin-inline-start:auto;font-size:13.5px;font-weight:800;background:#3A4560;color:#fff;border-radius:999px;padding:0 9px;line-height:24px}
+.nav .cnt.hot{background:#E0567A}
+.side .lbl{font-size:14px;color:#8C95A8;padding:20px 14px 8px;font-weight:700}
+.bitem{display:flex;align-items:center;gap:11px;padding:9px 14px;border-radius:12px;color:#D3D8E2;font-size:16px;font-weight:600}
+.bitem.on{background:var(--side2);color:#fff}
+.bdot{width:14px;height:14px;border-radius:5px;flex:none}
+.bitem small{margin-inline-start:auto;font-size:13.5px;color:#8C95A8}
+.user{margin-top:auto;display:flex;align-items:center;gap:12px;padding:16px 8px 0;border-top:1px solid #26303F}
+.avatar{width:42px;height:42px;border-radius:50%;background:#7C6CF5;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.user b{font-size:16px;display:block;color:#fff}.user span{font-size:14px;color:#9AA3B5}
+/* main */
+.main{display:flex;flex-direction:column;min-width:0}
+.top{height:84px;display:flex;align-items:center;gap:18px;padding:0 28px;background:#fff;border-bottom:1px solid var(--line)}
+.top h1{font-size:26px;font-weight:800;line-height:1.25}
+.top .sub{font-size:15px;color:var(--muted);margin-top:1px}
+.top .spacer{flex:1}
+.scope{display:flex;align-items:center;gap:6px;background:#F2F4F7;border:1px solid var(--line);border-radius:14px;padding:5px}
+.scope .s{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:10px;font-size:15.5px;font-weight:700;color:#3A4150}
+.scope .s.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,26,40,.12)}
+.scope .s.on.all{background:var(--side);color:#fff}
+.lang{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:800;font-size:15px;color:#3A4150;background:#fff}
+.brandbar{height:6px}
+.content{padding:22px 28px 24px;flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px;line-height:1.4}
+.card h2 .hint{margin-inline-start:auto;font-size:14.5px;color:var(--muted);font-weight:600}
+h3{font-size:17px;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:9px 18px;font-weight:800;font-size:15.5px;border:1px solid transparent;font-family:inherit;white-space:nowrap}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.dark{background:var(--side);color:#fff}
+.btn.ghost{background:#fff;border-color:#CFD5DF;color:var(--ink)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.sm{padding:6px 13px;font-size:14.5px;border-radius:9px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;font-size:14.5px;font-weight:700;background:#F2F4F7;color:#3A4150;border:1px solid var(--line);white-space:nowrap;line-height:1.6}
+.pill.ok{background:var(--ok-soft);color:var(--ok);border-color:#C6E8D3}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:#F1DDB0}
+.pill.bad{background:var(--bad-soft);color:var(--bad);border-color:#F5CFCB}
+.pill.draft{background:var(--draft-soft);color:var(--draft);border-color:#DCD5F7}
+.pill.info{background:#EAF0FE;color:#2F5BEA;border-color:#D3DEFC}
+.pill.dark{background:var(--side);color:#fff;border-color:var(--side)}
+.brand{display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 12px;border-radius:8px;font-size:14.5px;font-weight:800;white-space:nowrap;line-height:1.6}
+.brand::before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor;opacity:.9}
+.brand.nem{background:var(--nem-soft);color:var(--nem)}
+.brand.tot{background:var(--tot-soft);color:#C23E63}
+.brand.wah{background:var(--wah-soft);color:#0B7A70}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+.row{display:flex;align-items:center;gap:10px}
+.grid{display:grid;gap:18px}
+
+.scope .s.on:not(.all){background:var(--side);color:#fff}
+
+.an-top{display:flex;justify-content:space-between;align-items:center}
+.an-top .pill{background:#fff;padding:5px 14px}
+.an-top .pill.dark{background:var(--side)}
+.an-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ac{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:6px solid #ccc}
+.ac.nem{border-top-color:#2F5BEA}.ac.tot{border-top-color:#E0567A}.ac.wah{border-top-color:#0E9488}
+.ac-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mets b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.mets span{display:block;font-size:14.5px;color:var(--muted);font-weight:600}
+.mets i{font-style:normal;font-size:14px;font-weight:800}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.an-grid{display:grid;grid-template-columns:1.15fr 1fr 0.9fr;gap:18px;flex:1;min-height:0}
+.chart{display:flex;flex-direction:column}
+.bars{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;padding-top:16px;min-height:0}
+.bg{display:flex;flex-direction:column;height:100%;gap:8px}
+.bset{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:5px;border-bottom:2px solid var(--line);min-height:0}
+.bset i{width:18px;border-radius:6px 6px 0 0;display:block}
+.bset i.nem{background:#2F5BEA}.bset i.tot{background:#E0567A}.bset i.wah{background:#0E9488}
+.bg>span{text-align:center;font-size:14.5px;color:var(--muted);font-weight:700}
+.posts{display:flex;flex-direction:column;gap:10px}
+.pr{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15.5px}
+.pr b{font-size:15.5px}
+.link{margin-top:auto;background:#F7F8FA;border-radius:12px;padding:12px 14px;font-size:15.5px}
+.link b{display:block}
+.link span{color:var(--muted)}
+.report{display:flex;flex-direction:column;gap:10px;border-top:6px solid #E0567A}
+.report ul{padding-right:20px;font-size:15.5px;line-height:1.7}
+.reco{background:#FDEDF2;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.6}
+.report .btn{margin-top:auto}
+.pr{grid-template-columns:auto auto 1fr;row-gap:4px}
+.pr b{grid-column:1/-1;font-size:16px}
+.pr .muted{grid-column:1/-1;font-weight:700}</style></head><body><div class="app">
+<aside class="side">
+ <div class="logo"><div class="mark"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M20 12h-2"/></svg></div><div><b>مركز المحتوى</b><span>إدارة السوشيال ميديا</span></div></div>
+ <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4z"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14h3M13 14h3M8 17h3"/></svg>لوحة اليوم</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>البراندات والحسابات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>صحة الحسابات<span class="cnt">٣</span></div>
+<div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg>خطة المحتوى والتقويم</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>إنتاج المحتوى</div>
+<div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>مكتبة الوسائط</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>الكتالوج والعروض</div>
+<div class="lbl">المتابعة والنتائج</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 13l2 2 4-4"/></svg>المراجعة والاعتماد<span class="cnt">٧</span></div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>صندوق الوارد<span class="cnt hot">١٢</span></div>
+<div class="nav on"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التحليلات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 4V6l-7 4z"/><path d="M18 9a4 4 0 010 6"/></svg>الإعلانات</div>
+<div class="nav"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>سجل النشاط</div>
+ <div class="lbl">البراندات</div>
+ <div class="bitem"><span class="bdot" style="background:#2F5BEA"></span>نمدار</div>
+<div class="bitem"><span class="bdot" style="background:#E0567A"></span>توتي ستور</div>
+<div class="bitem"><span class="bdot" style="background:#0E9488"></span>واحة العناية</div>
+ <div class="user"><div class="avatar">أ</div><div><b>أحمد محمود</b><span>يعتمد كل نشر ورد</span></div></div>
+</aside>
+<main class="main">
+ <header class="top"><div><h1>التحليلات</h1><div class="sub">أداء كل براند لوحده، والتقرير الأسبوعي</div></div><div class="spacer"></div><div class="scope"><div class="s all on">كل البراندات</div><div class="s"><span class="bdot" style="background:#2F5BEA;width:11px;height:11px;border-radius:4px"></span>نمدار</div><div class="s"><span class="bdot" style="background:#E0567A;width:11px;height:11px;border-radius:4px"></span>توتي ستور</div><div class="s"><span class="bdot" style="background:#0E9488;width:11px;height:11px;border-radius:4px"></span>واحة العناية</div></div><div class="lang">EN</div></header>
+ <div class="brandbar" style="background:linear-gradient(to left,#2F5BEA 0 33.3%,#E0567A 33.3% 66.6%,#0E9488 66.6%)"></div>
+ <section class="content">
+<div class="an-top">
+ <div class="row"><span class="pill dark">آخر ٧ أيام</span><span class="pill">آخر ٣٠ يوم</span><span class="pill">الشهر ده</span></div>
+ <div class="muted small">الأرقام وهمية للعرض · آخر تحديث النهارده ٩:٠٠ ص دبي</div>
+</div>
+<div class="an-cards">
+ <div class="ac nem"><div class="ac-h"><span class="brand nem">نمدار</span><span class="muted small">فيسبوك · إنستجرام · لينكدإن</span></div>
+  <div class="mets"><div><b>١٨٫٤ ألف</b><span>الوصول</span><i class="up">▲ ١٢٪</i></div><div><b>٢٦٫١ ألف</b><span>المشاهدات</span><i class="up">▲ ٨٪</i></div><div><b>٦٤٠</b><span>حفظ ومشاركة</span><i class="up">▲ ١٥٪</i></div><div><b>+٢١٠</b><span>متابعين جدد</span><i class="dn">▼ ٣٪</i></div></div></div>
+ <div class="ac tot"><div class="ac-h"><span class="brand tot">توتي ستور</span><span class="muted small">فيسبوك · إنستجرام · تيك توك</span></div>
+  <div class="mets"><div><b>٤٢٫٧ ألف</b><span>الوصول</span><i class="up">▲ ٢١٪</i></div><div><b>٦١٫٣ ألف</b><span>المشاهدات</span><i class="up">▲ ١٨٪</i></div><div><b>١٫٩ ألف</b><span>حفظ ومشاركة</span><i class="up">▲ ٢٧٪</i></div><div><b>+٥٣٠</b><span>متابعين جدد</span><i class="up">▲ ٩٪</i></div></div></div>
+ <div class="ac wah"><div class="ac-h"><span class="brand wah">واحة العناية</span><span class="muted small">فيسبوك · إنستجرام</span></div>
+  <div class="mets"><div><b>٩٫٢ ألف</b><span>الوصول</span><i class="dn">▼ ٤٪</i></div><div><b>١٢٫٨ ألف</b><span>المشاهدات</span><i class="up">▲ ٢٪</i></div><div><b>٣١٠</b><span>حفظ ومشاركة</span><i class="up">▲ ٦٪</i></div><div><b>+٨٥</b><span>متابعين جدد</span><i class="dn">▼ ٥٪</i></div></div></div>
+</div>
+<div class="an-grid">
+ <div class="card chart">
+  <h2>الوصول اليومي <span class="hint">كل براند بلونه</span></h2>
+  <div class="bars">
+   <div class="bg"><div class="bset"><i class="nem" style="height:42%"></i><i class="tot" style="height:62%"></i><i class="wah" style="height:30%"></i></div><span>الاثنين</span></div>
+   <div class="bg"><div class="bset"><i class="nem" style="height:50%"></i><i class="tot" style="height:70%"></i><i class="wah" style="height:26%"></i></div><span>الثلاثاء</span></div>
+   <div class="bg"><div class="bset"><i class="nem" style="height:38%"></i><i class="tot" style="height:55%"></i><i class="wah" style="height:34%"></i></div><span>الأربعاء</span></div>
+   <div class="bg"><div class="bset"><i class="nem" style="height:60%"></i><i class="tot" style="height:84%"></i><i class="wah" style="height:28%"></i></div><span>الخميس</span></div>
+   <div class="bg"><div class="bset"><i class="nem" style="height:46%"></i><i class="tot" style="height:66%"></i><i class="wah" style="height:22%"></i></div><span>الجمعة</span></div>
+   <div class="bg"><div class="bset"><i class="nem" style="height:55%"></i><i class="tot" style="height:92%"></i><i class="wah" style="height:31%"></i></div><span>السبت</span></div>
+   <div class="bg"><div class="bset"><i class="nem" style="height:48%"></i><i class="tot" style="height:76%"></i><i class="wah" style="height:25%"></i></div><span>الأحد</span></div>
+  </div>
+ </div>
+ <div class="card posts">
+  <h2>أفضل وأسوأ المنشورات</h2>
+  <div class="pr"><span class="pill ok">الأفضل</span><span class="brand tot">توتي ستور</span><b>كاروسيل: دليل مقاسات الأطفال</b><span class="muted">٨٩٠ حفظ</span></div>
+  <div class="pr"><span class="pill ok">الأفضل</span><span class="brand nem">نمدار</span><b>كاروسيل: ٣ أخطاء بتبطّأ تسليم أي موقع</b><span class="muted">٣١٠ حفظ</span></div>
+  <div class="pr"><span class="pill bad">الأضعف</span><span class="brand wah">واحة العناية</span><b>صورة: عرض نهاية الأسبوع</b><span class="muted">١٢ حفظ</span></div>
+  <div class="link"><b>ربط المحتوى بالرسائل والطلبات</b><span>توتي ستور: ٤٦ رسالة عن المقاسات بعد دليل المقاسات · نمدار: ٥ طلبات عرض سعر</span></div>
+ </div>
+ <div class="card report">
+  <h2><span class="brand tot">توتي ستور</span>التقرير الأسبوعي</h2>
+  <ul>
+   <li>الوصول زاد ٢١٪، وأكبر سبب كاروسيلات النصائح.</li>
+   <li>الحفظ والمشاركة أعلى في عمود «نصائح للأمهات».</li>
+   <li>منشورات العروض جابت رسائل أكتر من الحفظ.</li>
+  </ul>
+  <div class="reco"><b>توصية للأسبوع الجاي:</b> زوّد كاروسيلات النصائح لـ٣ في الأسبوع، واربط كل عرض بدليل مقاسات.</div>
+  <button class="btn ghost">تجهيز أفكار الأسبوع الجاي في الخطة</button>
+ </div>
+</div>
+ </section>
+</main></div></body></html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الشخصيات والأماكن المرجعية</title>
+<link rel="stylesheet" href="base.css"><style>
+.gates{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E6E2DA;border-radius:14px;padding:8px 16px}
+.gates .g{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#6E7180}
+.gates .g b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#E1DDD4;font-size:11.5px;color:#4A4D5A}
+.gates .g.done{color:#1F7A45}.gates .g.done b{background:#1F7A45;color:#fff}
+.gates .g.on{color:#171A24}.gates .g.on b{background:#F2B33D;color:#171A24}
+.gates .ln{flex:1;height:2px;background:#E6E2DA;border-radius:2px}
+.gates .ln.done{background:#9ED0B0}
+.content{gap:12px;padding-top:16px}
+.card{padding:13px 16px}
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.ch{border:1px solid #ECE8E0;border-radius:12px;background:#FCFBF9;padding:8px 10px 10px}
+.ch .thumb{height:176px;background:#F6F3EE}
+.ch .thumb img{object-fit:contain}
+.ch h3{font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px;margin-top:8px}
+.ch h3 .id{margin-inline-start:auto;font-size:11px;color:#8A8D9A;font-weight:700;direction:ltr}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#3C3F4C;background:#fff;border:1px solid #E6E2DA;border-radius:999px;padding:2px 9px}
+.sw i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+.views{margin-top:6px;font-size:11.5px;color:#6E7180;font-weight:700}
+.row2{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;flex:1;min-height:0}
+.locs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.loc{border:1px solid #ECE8E0;border-radius:12px;overflow:hidden;background:#FCFBF9}
+.loc .thumb{height:112px;border-radius:0}
+.loc .cap{padding:7px 9px}
+.loc .cap b{font-size:12.5px;font-weight:800;display:block;line-height:1.35}
+.loc .cap span{font-size:10.5px;color:#8A8D9A;font-weight:700}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.prod .thumb{height:112px}
+.prod .cap{font-size:11.5px;font-weight:700;color:#555866;margin-top:4px;text-align:center}
+.plist{margin-top:6px;display:flex;flex-direction:column}
+.plist div{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0;border-bottom:1px dashed #E6E2DA}
+.plist div:last-child{border-bottom:0}
+.plist span{color:#6E7180;font-weight:700;white-space:nowrap}
+.plist b{font-weight:800;text-align:left}
+.foot{display:flex;align-items:center;justify-content:space-between;padding:10px 0 14px;flex:none}
+.foot .note{font-size:12.5px;color:#6E7180}
+</style></head>
+<body><div class="app">
+<aside class="side">
+  <div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></div><div><b>مصنع البروبجاندا</b><span>استوديو الصور والفيديو والصوت</span></div></div>
+  <div class="nav"><i></i>إنشاء طلب جديد</div>
+  <div class="nav"><i></i>المشاريع<small>٣</small></div>
+  <div class="nav on"><i></i>الشخصيات والأماكن</div>
+  <div class="nav"><i></i>السيناريو والستوري بورد</div>
+  <div class="nav"><i></i>الإنتاج النهائي</div>
+  <div class="nav"><i></i>مكتبة الأصول</div>
+  <div class="lbl">المشروع الحالي</div>
+  <div class="proj"><b>الأبطال الخارقين وملابس الأطفال</b><span>PF-0142 · الإصدار v2</span></div>
+  <div class="user"><div class="avatar">أ</div><div><b>أحمد محمود</b><span>المدير الإبداعي</span></div></div>
+</aside>
+<main class="main">
+  <header class="top"><div><h1>الشخصيات والأماكن المرجعية</h1><div class="sub">شيتات ثابتة للأب والأم والأولاد، وصور الأماكن المرجعية، ودمج منتج ملابس الأطفال</div></div><div class="steps"><div class="step done"><b>✓</b>إنشاء الطلب</div><div class="step on"><b>٢</b>الشخصيات والأماكن</div><div class="step "><b>٣</b>السيناريو والستوري بورد</div><div class="step "><b>٤</b>الإنتاج النهائي</div></div></header>
+  <section class="content">
+<div class="gates">
+  <div class="g done"><b>✓</b>البوابة ١ · اعتماد الطلب</div><div class="ln done"></div>
+  <div class="g on"><b>٢</b>البوابة ٢ · اعتماد الشخصيات والأماكن</div><div class="ln"></div>
+  <div class="g"><b>٣</b>البوابة ٣ · السيناريو والستوري بورد</div><div class="ln"></div>
+  <div class="g"><b>٤</b>البوابة ٤ · الاعتماد النهائي</div>
+</div>
+<div class="card">
+  <h2>شيتات الشخصيات الثابتة <span class="hint">أمامي · جانبي · خلفي — نفس الملامح والزي في كل المشاهد</span></h2>
+  <div class="chars">
+    <div class="ch">
+      <div class="thumb"><img src="../assets/dad-sheet-src.jpg"></div>
+      <h3>الأب الخارق <span class="chip ok">معتمد ومقفول</span><span class="id">CHAR-DAD</span></h3>
+      <div class="meta"><span class="sw"><i style="background:#1F2F5C"></i>كحلي</span><span class="sw"><i style="background:#B3202A"></i>أحمر</span><span class="sw"><i style="background:#D9A93A"></i>ذهبي</span><span class="sw">لحية قصيرة</span></div>
+      <div class="views">بدلة كحلي، كاب أحمر، حزام وحذاء أحمر · صوت رجالي دافي بالمصري</div>
+    </div>
+    <div class="ch">
+      <div class="thumb"><img src="../assets/mom-sheet-src.jpg"></div>
+      <h3>الأم الخارقة <span class="chip ok">معتمدة ومقفولة</span><span class="id">CHAR-MOM</span></h3>
+      <div class="meta"><span class="sw"><i style="background:#1F6F78"></i>تركواز غامق</span><span class="sw"><i style="background:#D9A93A"></i>ذهبي</span><span class="sw">ديل حصان مموج</span></div>
+      <div class="views">بدلة تركواز، كاب وحذاء ذهبي · صوت نسائي حيوي بالمصري</div>
+    </div>
+    <div class="ch">
+      <div class="thumb"><img src="../assets/kids-sheet-src.jpg"></div>
+      <h3>الأولاد: الولد والبنت <span class="chip warn">بانتظار اعتمادك</span><span class="id">CHAR-KIDS</span></h3>
+      <div class="meta"><span class="sw"><i style="background:#F2C230"></i>تيشيرت أصفر</span><span class="sw"><i style="background:#EFA3B8"></i>فستان وردي</span><span class="sw">شعر كيرلي</span><span class="sw">ضفائر</span></div>
+      <div class="views">اللبس الجديد بعد الشراء: هودي أزرق للولد · جاكيت وردي للبنت</div>
+    </div>
+  </div>
+</div>
+<div class="row2">
+  <div class="card">
+    <h2>صور الأماكن المرجعية <span class="hint">٤ مراجع · تقدر ترفع صور حقيقية للأماكن</span></h2>
+    <div class="locs">
+      <div class="loc"><div class="thumb"><img src="../assets/city-street-src.jpg"></div><div class="cap"><b>شارع المدينة</b><span>LOC-01 · مرفوع</span></div></div>
+      <div class="loc"><div class="thumb"><img src="../assets/park-src.jpg"></div><div class="cap"><b>ممشى الحديقة</b><span>LOC-02 · مرفوع</span></div></div>
+      <div class="loc"><div class="thumb"><img src="../assets/store-front-named.jpg"></div><div class="cap"><b>واجهة «نجوم الصغار»</b><span>LOC-03 · المحل الشهير</span></div></div>
+      <div class="loc"><div class="thumb"><img src="../assets/store-inside-src.jpg"></div><div class="cap"><b>داخل المحل</b><span>LOC-04 · تصميم مكان</span></div></div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px"><div class="btn ghost" style="padding:7px 12px;font-size:12.5px">+ رفع صورة مكان</div><div class="btn ghost" style="padding:7px 12px;font-size:12.5px">تصميم مكان جديد</div></div>
+  </div>
+  <div class="card">
+    <h2>دمج المنتج والموكاب <span class="chip blue">ملابس الأطفال</span></h2>
+    <div class="prod">
+      <div><div class="thumb"><img src="../assets/product-mockup-src.jpg"></div><div class="cap">موكاب المنتج</div></div>
+      <div><div class="thumb"><img src="../assets/product-worn-src.jpg" style="object-position:center 30%"></div><div class="cap">المنتج على الأولاد</div></div>
+    </div>
+    <div class="plist">
+      <div><span>المنتجات</span><b>هودي أزرق · تيشيرت أصفر · جاكيت وردي</b></div>
+      <div><span>مواضع الظهور</span><b>المشهد ٤ و٥ و٦</b></div>
+      <div><span>فحص المطابقة</span><b style="color:#1F7A45">الألوان مطابقة للمرجع</b></div>
+    </div>
+  </div>
+</div>
+<div class="foot">
+  <div class="note">بعد الاعتماد تتقفل الشخصيات والأماكن، وأي مشهد بعدها بيستخدم نفس المراجع.</div>
+  <div style="display:flex;gap:10px"><div class="btn ghost">طلب تعديل</div><div class="btn primary">اعتماد الشخصيات والأماكن ←</div></div>
+</div></section>
+</main>
+</div></body></html>
